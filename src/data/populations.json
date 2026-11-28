@@ -1,539 +1,1677 @@
 {
   "meta": {
     "title": "人群分析",
-    "subtitle": "用彼此尽量可分离的垂直维度，切分与对照人群框架。",
-    "disclaimer": "以下维度与人群档案均为示例分析框架，不是实证调查结论，也不指向任何具名个人。",
-    "version": "2026-11-10",
-    "estimateNote": "estimateM 为示意相对规模（非人口普查），仅用于线宽与透明度对照。"
+    "subtitle": "用「维度·档位」长轴与人群档案交叉，切分与对照政商向人群框架。",
+    "disclaimer": "以下维度、档位与人群档案均为示意分析框架，不是实证调查或民调结论，也不指向任何具名个人。数字为表内相对可比的示意权重。",
+    "version": "2026-11-28",
+    "unit": "relative_weight",
+    "estimateNote": "成员矩阵：命中档为 1，热力可用 1×archetypeWeight；列联表合计≈100，示意相对权重，非精确统计。",
+    "source": "docs/population-cross-estimates.md",
+    "primaryDimensionIds": [
+      "age",
+      "ses",
+      "asset_exposure",
+      "income_source",
+      "state_relation",
+      "policy_stake",
+      "org_role",
+      "risk_horizon"
+    ]
   },
   "dimensions": [
     {
-      "id": "ses",
-      "label": "社会经济地位",
-      "definition": "相对资源与生活保障水平：收入、资产缓冲、抗风险能力。",
-      "whySeparable": "可独立于年龄、性别、政治立场等轴测量；虽与教育、职业相关，但本身描述的是资源存量而非学历或工种。",
-      "correlationCaveats": "与受教育程度、职业类型、城乡常有相关，但同学历/同工种仍可出现大跨度分层。",
-      "buckets": [
-        {
-          "id": "low",
-          "label": "低保障"
-        },
-        {
-          "id": "lower_mid",
-          "label": "偏低"
-        },
-        {
-          "id": "mid",
-          "label": "中等"
-        },
-        {
-          "id": "upper_mid",
-          "label": "偏高"
-        },
-        {
-          "id": "high",
-          "label": "高保障"
-        }
-      ]
-    },
-    {
       "id": "age",
       "label": "年龄段",
-      "definition": "按人生阶段划分的年龄带，便于对照生命周期差异。",
-      "whySeparable": "生物/时间轴，与其他社会维度正交；不依赖收入或立场即可标注。",
-      "correlationCaveats": "与职业阶段、家庭结构、媒体环境常共变，但可单独固定后观察其他轴。",
+      "primaryScreen": true,
+      "definition": "按人生阶段划分的年龄带；一等公民轴。",
+      "whySeparable": "生物/时间轴，与其他社会维度正交。",
+      "correlationCaveats": "与职业阶段、家庭结构常共变，但可单独固定。",
       "buckets": [
         {
-          "id": "youth",
-          "label": "少年"
-        },
-        {
-          "id": "young_adult",
+          "id": "age_youth",
           "label": "青年"
         },
         {
-          "id": "adult",
-          "label": "壮年"
+          "id": "age_early_career",
+          "label": "职业早期"
         },
         {
-          "id": "midlife",
+          "id": "age_mid",
           "label": "中年"
         },
         {
-          "id": "elder",
+          "id": "age_pre_retire",
+          "label": "临退"
+        },
+        {
+          "id": "age_elder",
           "label": "老年"
         }
       ]
     },
     {
-      "id": "gender",
-      "label": "性别",
-      "definition": "自我标注的性别身份类别（分析用粗分桶，非完整性别谱系）。",
-      "whySeparable": "与地区、教育、政治立场等轴可独立交叉；社会角色差异常沿此轴显现。",
-      "correlationCaveats": "与职业类型、家庭角色期望存在结构性相关；桶设计刻意保持粗粒度。",
+      "id": "ses",
+      "label": "社会经济地位",
+      "primaryScreen": true,
+      "definition": "相对资源与抗风险水平（总量），结构见资产/收入来源。",
+      "whySeparable": "描述资源存量，不等于学历或工种。",
+      "correlationCaveats": "与教育、职业相关，但同学历仍可跨档。",
       "buckets": [
         {
-          "id": "female",
-          "label": "女性"
+          "id": "ses_low",
+          "label": "低资源"
         },
         {
-          "id": "male",
-          "label": "男性"
+          "id": "ses_mid",
+          "label": "中等"
         },
         {
-          "id": "other",
-          "label": "其他/未标注"
+          "id": "ses_upper_mid",
+          "label": "中上"
+        },
+        {
+          "id": "ses_high",
+          "label": "高资源"
         }
       ]
     },
     {
-      "id": "region",
-      "label": "国别/地区",
-      "definition": "主要生活或制度归属的地理—政治空间。",
-      "whySeparable": "制度、市场与公共话语环境以地域为界；可与个人态度轴交叉而不互相定义。",
-      "correlationCaveats": "与语言、媒体环境、城乡常纠缠；同国内部差异可能大于跨国平均差。",
+      "id": "asset_exposure",
+      "label": "资产敞口",
+      "primaryScreen": true,
+      "definition": "财富与杠杆主要绑在哪类资产上。",
+      "whySeparable": "敞口结构 ≠ SES 高低。",
+      "correlationCaveats": "现金 vs 近无产边界模糊，示意用。",
       "buckets": [
         {
-          "id": "cn_mainland",
-          "label": "中国大陆"
+          "id": "asset_none",
+          "label": "近无资产"
         },
         {
-          "id": "cn_hk_mo_tw",
-          "label": "港澳台"
+          "id": "asset_cash",
+          "label": "现金/存款主导"
         },
         {
-          "id": "east_asia",
-          "label": "东亚其他"
+          "id": "asset_housing",
+          "label": "房产主导"
         },
         {
-          "id": "sea",
-          "label": "东南亚"
+          "id": "asset_equity",
+          "label": "权益/理财主导"
         },
         {
-          "id": "west",
-          "label": "欧美澳新"
+          "id": "asset_mixed",
+          "label": "混合配置"
+        }
+      ]
+    },
+    {
+      "id": "income_source",
+      "label": "收入来源",
+      "primaryScreen": true,
+      "definition": "主现金流性质：工资、经营、资本、转移或混合。",
+      "whySeparable": "可与 SES、资产敞口交叉。",
+      "correlationCaveats": "兼业普遍时主档强制单选。",
+      "buckets": [
+        {
+          "id": "inc_wage",
+          "label": "工资薪金"
         },
         {
-          "id": "other",
-          "label": "其他地区"
+          "id": "inc_business",
+          "label": "经营所得"
+        },
+        {
+          "id": "inc_capital",
+          "label": "租金/投资"
+        },
+        {
+          "id": "inc_transfer",
+          "label": "转移支付"
+        },
+        {
+          "id": "inc_mixed",
+          "label": "混合来源"
+        }
+      ]
+    },
+    {
+      "id": "state_relation",
+      "label": "与体制关系",
+      "primaryScreen": true,
+      "sensitive": true,
+      "definition": "相对国家/公共部门的依附与摩擦位置。",
+      "whySeparable": "采购、合规、舆论风险分流轴。",
+      "correlationCaveats": "高敏感；仅框架用，忌贴真人。",
+      "buckets": [
+        {
+          "id": "state_inside",
+          "label": "体制内核心"
+        },
+        {
+          "id": "state_adjacent",
+          "label": "体制依附/承包"
+        },
+        {
+          "id": "state_market",
+          "label": "市场独立"
+        },
+        {
+          "id": "state_edge",
+          "label": "边缘/摩擦"
+        }
+      ]
+    },
+    {
+      "id": "policy_stake",
+      "label": "政策利害面",
+      "primaryScreen": true,
+      "definition": "哪一类政策最疼：福利、住房、劳动税、贸易管制、安全秩序。",
+      "whySeparable": "利害域，不是左右光谱。",
+      "correlationCaveats": "一人多利害时主档单选。",
+      "buckets": [
+        {
+          "id": "stake_welfare",
+          "label": "福利与保障"
+        },
+        {
+          "id": "stake_housing",
+          "label": "住房与土地"
+        },
+        {
+          "id": "stake_labor_tax",
+          "label": "劳动与税负"
+        },
+        {
+          "id": "stake_trade_reg",
+          "label": "贸易与行业管制"
+        },
+        {
+          "id": "stake_security",
+          "label": "安全与秩序"
+        }
+      ]
+    },
+    {
+      "id": "org_role",
+      "label": "组织角色",
+      "primaryScreen": true,
+      "definition": "在组织中的权责位置，不等于工种。",
+      "whySeparable": "B2B/用工/税筹叙事分流。",
+      "correlationCaveats": "与职业类型相关但可交叉。",
+      "buckets": [
+        {
+          "id": "role_student_neet",
+          "label": "学生/无业"
+        },
+        {
+          "id": "role_employee",
+          "label": "雇员"
+        },
+        {
+          "id": "role_manager",
+          "label": "管理者"
+        },
+        {
+          "id": "role_self",
+          "label": "自雇/自由职业"
+        },
+        {
+          "id": "role_owner",
+          "label": "业主/控股"
+        }
+      ]
+    },
+    {
+      "id": "risk_horizon",
+      "label": "风险时间偏好",
+      "primaryScreen": true,
+      "definition": "决策时间尺度：短视生存到代际传承。",
+      "whySeparable": "时间偏好 ≠ 收入高低。",
+      "correlationCaveats": "态度轴，公开微观数据薄。",
+      "buckets": [
+        {
+          "id": "risk_survival",
+          "label": "短视生存"
+        },
+        {
+          "id": "risk_tactical",
+          "label": "战术周期"
+        },
+        {
+          "id": "risk_compound",
+          "label": "长期复利"
+        },
+        {
+          "id": "risk_legacy",
+          "label": "代际传承"
+        }
+      ]
+    },
+    {
+      "id": "urbanicity",
+      "label": "城乡形态",
+      "primaryScreen": false,
+      "definition": "居住与日常活动的空间形态，不是国别。",
+      "whySeparable": "通勤、地产、本地商业密度。",
+      "correlationCaveats": "与职业、媒体可达性相关。",
+      "buckets": [
+        {
+          "id": "urb_mega",
+          "label": "超大/一线都会"
+        },
+        {
+          "id": "urb_city",
+          "label": "一般城市"
+        },
+        {
+          "id": "urb_town",
+          "label": "县城/镇"
+        },
+        {
+          "id": "urb_rural",
+          "label": "乡村"
         }
       ]
     },
     {
       "id": "education",
       "label": "受教育程度",
-      "definition": "正式学校教育达到的最高层级。",
-      "whySeparable": "可观测的制度凭证轴，不等于收入或政治立场。",
-      "correlationCaveats": "与社会经济地位、职业类型相关强，但「高学历低收入」等组合仍常见。",
+      "primaryScreen": false,
+      "definition": "正式学校教育最高层级。",
+      "whySeparable": "制度凭证轴，不等于文化资本。",
+      "correlationCaveats": "与 SES、职业相关强。",
       "buckets": [
         {
-          "id": "basic",
+          "id": "edu_basic",
           "label": "基础教育及以下"
         },
         {
-          "id": "secondary",
-          "label": "高中/职高"
+          "id": "edu_secondary",
+          "label": "高中/中职"
         },
         {
-          "id": "college",
-          "label": "大专/本科"
+          "id": "edu_tertiary",
+          "label": "高等教育"
         },
         {
-          "id": "grad",
-          "label": "研究生及以上"
-        }
-      ]
-    },
-    {
-      "id": "politics",
-      "label": "政治立场",
-      "definition": "对权威、再分配、社会秩序与变革速度的总体取向（粗分）。",
-      "whySeparable": "态度轴，可在同一阶级/年龄/地区内大幅分化。",
-      "correlationCaveats": "与媒体环境、教育相关，但不是其线性函数；跨国语义不可直接平移。",
-      "buckets": [
-        {
-          "id": "left",
-          "label": "偏左/再分配优先"
-        },
-        {
-          "id": "center",
-          "label": "中间/务实折中"
-        },
-        {
-          "id": "right",
-          "label": "偏右/秩序与市场优先"
-        },
-        {
-          "id": "apolitical",
-          "label": "淡漠/不表态"
-        }
-      ]
-    },
-    {
-      "id": "urbanicity",
-      "label": "城乡",
-      "definition": "主要居住与日常活动发生的空间形态。",
-      "whySeparable": "空间形态轴，不等于收入或教育；同城内也可再细分。",
-      "correlationCaveats": "与职业类型、媒体可达性相关；「城中村」等边界案例需人工判断。",
-      "buckets": [
-        {
-          "id": "metro",
-          "label": "大都市核心"
-        },
-        {
-          "id": "city",
-          "label": "一般城市"
-        },
-        {
-          "id": "town",
-          "label": "县城/乡镇"
-        },
-        {
-          "id": "rural",
-          "label": "乡村"
+          "id": "edu_advanced",
+          "label": "研究生+"
         }
       ]
     },
     {
       "id": "occupation",
       "label": "职业类型",
-      "definition": "主要劳动方式与组织位置（工种大类，非具体岗位名）。",
-      "whySeparable": "描述「如何谋生」，可与收入水平、政治立场交叉。",
-      "correlationCaveats": "与教育、社会经济地位相关；自由职业与平台劳动边界模糊。",
+      "primaryScreen": false,
+      "definition": "工种大类；权责用组织角色。",
+      "whySeparable": "做什么活，可与收入/立场交叉。",
+      "correlationCaveats": "与教育、SES 相关。",
       "buckets": [
         {
-          "id": "manual",
-          "label": "体力/一线劳动"
+          "id": "occ_manual",
+          "label": "体力/一线操作"
         },
         {
-          "id": "service",
-          "label": "服务与照护"
+          "id": "occ_care_service",
+          "label": "照护与本地服务"
         },
         {
-          "id": "clerical",
-          "label": "文职/行政"
-        },
-        {
-          "id": "knowledge",
+          "id": "occ_knowledge",
           "label": "知识/专业技术"
         },
         {
-          "id": "managerial",
-          "label": "管理/经营"
+          "id": "occ_trade_ops",
+          "label": "商务运营"
         },
         {
-          "id": "care_unpaid",
-          "label": "无酬照护/未就业"
+          "id": "occ_public",
+          "label": "公共部门岗"
+        },
+        {
+          "id": "occ_none",
+          "label": "非就业主业"
         }
       ]
     },
     {
-      "id": "religiosity",
-      "label": "宗教/世俗",
-      "definition": "信仰实践与世界观中宗教元素的显著程度。",
-      "whySeparable": "规范性与意义来源轴，不完全由地区或政治立场决定。",
-      "correlationCaveats": "与地区、政治常相关；「文化性宗教」与「虔信实践」需区分。",
+      "id": "politics",
+      "label": "政治取向",
+      "primaryScreen": false,
+      "sensitive": true,
+      "definition": "再分配 vs 秩序/市场的总倾向（框架用）。",
+      "whySeparable": "态度轴；具体利害域用政策利害面。",
+      "correlationCaveats": "高敏感；忌贴真人。",
       "buckets": [
         {
-          "id": "secular",
-          "label": "世俗/无信仰"
+          "id": "pol_redistribute",
+          "label": "再分配优先"
         },
         {
-          "id": "cultural",
-          "label": "文化性归属"
+          "id": "pol_balanced",
+          "label": "均衡务实"
         },
         {
-          "id": "practicing",
-          "label": "有规律实践"
+          "id": "pol_order_market",
+          "label": "秩序/市场优先"
         },
         {
-          "id": "devout",
-          "label": "虔信核心"
-        }
-      ]
-    },
-    {
-      "id": "language",
-      "label": "语言环境",
-      "definition": "日常主导沟通与信息获取所使用的语言生态。",
-      "whySeparable": "媒介与认知接口轴，可与国别不完全重合（侨民、双语社区）。",
-      "correlationCaveats": "与地区、媒体环境强相关；双语者不适合只选一桶时标「双语」。",
-      "buckets": [
-        {
-          "id": "zh_mono",
-          "label": "汉语主导"
-        },
-        {
-          "id": "bilingual_zh",
-          "label": "汉英/汉多语双语"
-        },
-        {
-          "id": "en_dominant",
-          "label": "英语主导"
-        },
-        {
-          "id": "other",
-          "label": "其他语主导"
+          "id": "pol_disengaged",
+          "label": "低政治化"
         }
       ]
     },
     {
       "id": "media",
       "label": "媒体信息环境",
-      "definition": "主要信息入口的平台类型与话语圈层。",
-      "whySeparable": "信息供给与注意力分配轴，不等于政治立场本身。",
-      "correlationCaveats": "与年龄、政治、语言相关；同一人可跨多个圈层，取「主入口」。",
+      "primaryScreen": false,
+      "definition": "主信息入口圈层。",
+      "whySeparable": "触达入口 ≠ 政治取向。",
+      "correlationCaveats": "与年龄相关；取主入口。",
       "buckets": [
         {
-          "id": "broadcast",
-          "label": "主流广电/门户"
+          "id": "media_shortvideo",
+          "label": "短视频主场"
         },
         {
-          "id": "domestic_social",
-          "label": "国内社交/短视频"
+          "id": "media_feed_social",
+          "label": "信息流/社交"
         },
         {
-          "id": "global_social",
-          "label": "国际社交/长内容"
+          "id": "media_longform",
+          "label": "长内容/专业媒"
         },
         {
-          "id": "niche_forum",
-          "label": "垂直论坛/社群"
+          "id": "media_offline_tv",
+          "label": "电视/线下口碑"
         },
         {
-          "id": "mixed",
-          "label": "多源混杂"
+          "id": "media_mixed",
+          "label": "多栖"
+        }
+      ]
+    },
+    {
+      "id": "platform_power",
+      "label": "平台话语权",
+      "primaryScreen": false,
+      "definition": "对外议程或商业触达杠杆量级（示意）。",
+      "whySeparable": "影响力规模 ≠ SES。",
+      "correlationCaveats": "平台量级不可比，示意桶。",
+      "buckets": [
+        {
+          "id": "pp_none",
+          "label": "无显著受众"
+        },
+        {
+          "id": "pp_micro",
+          "label": "小圈影响"
+        },
+        {
+          "id": "pp_mid",
+          "label": "中等创作者/中层传播"
+        },
+        {
+          "id": "pp_macro",
+          "label": "高曝光位"
+        }
+      ]
+    },
+    {
+      "id": "geo_interest",
+      "label": "地缘利益锚",
+      "primaryScreen": false,
+      "definition": "利害尺度：本地、本国、供应链或侨居双锚。",
+      "whySeparable": "利益尺度 ≠ 户籍地区。",
+      "correlationCaveats": "与迁移、地区相关。",
+      "buckets": [
+        {
+          "id": "geo_local",
+          "label": "本地"
+        },
+        {
+          "id": "geo_national",
+          "label": "本国"
+        },
+        {
+          "id": "geo_supplychain",
+          "label": "跨境供应链"
+        },
+        {
+          "id": "geo_diaspora",
+          "label": "侨居双锚"
         }
       ]
     },
     {
       "id": "migration",
       "label": "迁移状态",
-      "definition": "相对出生地/户籍锚定点的空间流动与居留稳定性。",
-      "whySeparable": "流动经历轴，可与当前城乡、地区交叉而不被其吞掉。",
-      "correlationCaveats": "与社会经济地位、语言相关；「循环流动」难落入单桶。",
+      "primaryScreen": false,
+      "definition": "相对锚定点的流动与居留稳定性。",
+      "whySeparable": "流动经历轴，不被城乡吞掉。",
+      "correlationCaveats": "循环流动难落单桶。",
       "buckets": [
         {
-          "id": "local",
-          "label": "本地长期定居"
+          "id": "mig_rooted",
+          "label": "长期锚定"
         },
         {
-          "id": "internal",
-          "label": "国内乡城/城际迁移"
+          "id": "mig_internal",
+          "label": "国内流动"
         },
         {
-          "id": "return",
-          "label": "回流/候鸟式"
+          "id": "mig_crossborder",
+          "label": "跨境生活"
         },
         {
-          "id": "cross_border",
-          "label": "跨境居留"
+          "id": "mig_return",
+          "label": "回流/再锚定"
+        }
+      ]
+    },
+    {
+      "id": "region",
+      "label": "国别/地区",
+      "primaryScreen": false,
+      "definition": "主要生活与监管锚的制度场。",
+      "whySeparable": "制度/货币/舆论场边界。",
+      "correlationCaveats": "勿点名抹黑；与城乡形态区分。",
+      "buckets": [
+        {
+          "id": "region_cn",
+          "label": "中国大陆制度场"
+        },
+        {
+          "id": "region_developed_west",
+          "label": "发达西方制度场"
+        },
+        {
+          "id": "region_other_asia",
+          "label": "其他亚洲"
+        },
+        {
+          "id": "region_other",
+          "label": "其他地区"
+        }
+      ]
+    },
+    {
+      "id": "gender",
+      "label": "性别",
+      "primaryScreen": false,
+      "definition": "分析用粗分桶，不作细谱展开。",
+      "whySeparable": "部分品类触达差异。",
+      "correlationCaveats": "展示宜粗；示例多为不区分。",
+      "buckets": [
+        {
+          "id": "gender_f",
+          "label": "女"
+        },
+        {
+          "id": "gender_m",
+          "label": "男"
+        },
+        {
+          "id": "gender_unspec",
+          "label": "不区分/其他"
         }
       ]
     }
   ],
   "droppedOrNested": [
     {
-      "label": "文化资本/品味阶层",
+      "label": "文化资本/品味",
       "action": "drop",
-      "reason": "主要由受教育程度、职业类型与媒体信息环境复合而成，单独成轴易与三者重复计量。"
+      "reason": "主要由教育×职业×媒体复合而成。"
     },
     {
-      "label": "消费能力/生活方式阶层",
+      "label": "消费能力/购买力分档",
       "action": "nest",
       "nestUnder": "ses",
-      "reason": "更接近社会经济地位的外显，宜作为 SES 的指标而非平行主轴。"
+      "reason": "与 SES 高度共线；敞口结构用资产敞口。"
     },
     {
-      "label": "代际/网络世代",
+      "label": "代际/网络世代标签",
       "action": "nest",
       "nestUnder": "age",
-      "reason": "核心是年龄队列；若强调信息习惯，应与媒体信息环境交叉，而非第三主轴。"
+      "reason": "核心是年龄队列；信息习惯交叉媒体环境。"
     },
     {
       "label": "社会流动方向",
       "action": "drop",
-      "reason": "描述过程与轨迹，不是可同时切分人口的状态维度；需要纵向数据。"
+      "reason": "过程轴，不是可同时切分人口的状态维度。"
     },
     {
       "label": "种族/民族",
       "action": "drop",
-      "reason": "在跨国框架中与国别、语言高度纠缠，且易滑向敏感识别；本工具暂不单列主轴。"
+      "reason": "与地区/语言纠缠且高敏感；暂不单列。"
     },
     {
-      "label": "健康/残障状况",
+      "label": "健康/残障",
       "action": "drop",
-      "reason": "可分离，但属敏感医疗信息，超出当前公开分析框架范围。"
+      "reason": "敏感医疗信息，超出公开分析框架。"
+    },
+    {
+      "label": "党派身份/细意识形态光谱",
+      "action": "drop",
+      "reason": "易与政治取向重复；国别敏感。"
+    },
+    {
+      "label": "宗教/世俗",
+      "action": "drop",
+      "reason": "本版降级，不进推荐主集。"
+    },
+    {
+      "label": "语言环境",
+      "action": "drop",
+      "reason": "本版降级；更偏触达通道。"
     }
   ],
   "profiles": [
     {
-      "id": "ex-metro-knowledge-youth",
-      "title": "都市知识青年框架",
-      "summary": "大城市、高校学历、知识劳动为主的青年对照框。",
+      "id": "P01",
+      "label": "都会租房青年知识雇员",
+      "title": "都会租房青年知识雇员",
+      "summary": "一线/强二线租房知识岗：住房可负担与劳动税预期；对房价资产保护议题疏离。",
       "tone": "示例框架",
+      "archetypeWeight": 8,
+      "needs": "租房品质/通勤、技能溢价、低首付路径；订阅与体验型消费。",
+      "politicalFrame": "住房可负担、劳动税负可预期；对房价资产保护议题疏离。",
       "traits": {
-        "ses": "mid",
-        "age": "young_adult",
-        "gender": "other",
-        "region": "cn_mainland",
-        "education": "college",
-        "politics": "center",
-        "urbanicity": "metro",
-        "occupation": "knowledge",
-        "religiosity": "secular",
-        "language": "bilingual_zh",
-        "media": "mixed",
-        "migration": "internal"
-      },
-      "estimateM": 42
+        "age": "age_youth",
+        "gender": "gender_unspec",
+        "region": "region_cn",
+        "urbanicity": "urb_mega",
+        "ses": "ses_mid",
+        "education": "edu_tertiary",
+        "occupation": "occ_knowledge",
+        "org_role": "role_employee",
+        "migration": "mig_internal",
+        "politics": "pol_balanced",
+        "policy_stake": "stake_housing",
+        "asset_exposure": "asset_none",
+        "income_source": "inc_wage",
+        "state_relation": "state_market",
+        "media": "media_feed_social",
+        "platform_power": "pp_micro",
+        "risk_horizon": "risk_tactical",
+        "geo_interest": "geo_local"
+      }
     },
     {
-      "id": "ex-county-service-midlife",
-      "title": "县城服务业中年框架",
-      "summary": "县城空间、服务劳动、家庭责任加重阶段的对照框。",
+      "id": "P02",
+      "label": "有房中年双职工",
+      "title": "有房中年双职工",
+      "summary": "城市有房中产主干：房贷稳定、子女教育；政策利害绑房价与学区。",
       "tone": "示例框架",
+      "archetypeWeight": 9,
+      "needs": "房贷稳定、子女教育、耐用消费品与保险。",
+      "politicalFrame": "捍卫房价与学区预期；反感冲击存量房产的政策实验。",
       "traits": {
-        "ses": "lower_mid",
-        "age": "midlife",
-        "gender": "female",
-        "region": "cn_mainland",
-        "education": "secondary",
-        "politics": "apolitical",
-        "urbanicity": "town",
-        "occupation": "service",
-        "religiosity": "cultural",
-        "language": "zh_mono",
-        "media": "domestic_social",
-        "migration": "local"
-      },
-      "estimateM": 36
+        "age": "age_mid",
+        "gender": "gender_unspec",
+        "region": "region_cn",
+        "urbanicity": "urb_city",
+        "ses": "ses_upper_mid",
+        "education": "edu_tertiary",
+        "occupation": "occ_trade_ops",
+        "org_role": "role_employee",
+        "migration": "mig_rooted",
+        "politics": "pol_order_market",
+        "policy_stake": "stake_housing",
+        "asset_exposure": "asset_housing",
+        "income_source": "inc_wage",
+        "state_relation": "state_market",
+        "media": "media_mixed",
+        "platform_power": "pp_none",
+        "risk_horizon": "risk_compound",
+        "geo_interest": "geo_national"
+      }
     },
     {
-      "id": "ex-rural-manual-adult",
-      "title": "乡村一线劳动壮年框架",
-      "summary": "乡村或近乡空间、体力劳动、基础教育背景的对照框。",
+      "id": "P03",
+      "label": "临退体制内",
+      "title": "临退体制内",
+      "summary": "人数少于市场中产但政策话语权高：养老金与保障连续性敏感。",
       "tone": "示例框架",
+      "archetypeWeight": 5,
+      "needs": "养老金规则稳定、医疗可及、稳健理财。",
+      "politicalFrame": "保障连续性与秩序；对激进再分配与市场动荡双敏感。",
       "traits": {
-        "ses": "low",
-        "age": "adult",
-        "gender": "male",
-        "region": "cn_mainland",
-        "education": "basic",
-        "politics": "apolitical",
-        "urbanicity": "rural",
-        "occupation": "manual",
-        "religiosity": "cultural",
-        "language": "zh_mono",
-        "media": "broadcast",
-        "migration": "return"
-      },
-      "estimateM": 48
+        "age": "age_pre_retire",
+        "gender": "gender_unspec",
+        "region": "region_cn",
+        "urbanicity": "urb_city",
+        "ses": "ses_upper_mid",
+        "education": "edu_tertiary",
+        "occupation": "occ_public",
+        "org_role": "role_manager",
+        "migration": "mig_rooted",
+        "politics": "pol_order_market",
+        "policy_stake": "stake_welfare",
+        "asset_exposure": "asset_mixed",
+        "income_source": "inc_mixed",
+        "state_relation": "state_inside",
+        "media": "media_offline_tv",
+        "platform_power": "pp_micro",
+        "risk_horizon": "risk_legacy",
+        "geo_interest": "geo_national"
+      }
     },
     {
-      "id": "ex-diaspora-grad-west",
-      "title": "跨境高学历侨居框架",
-      "summary": "欧美澳新居留、研究生学历、跨语媒体环境的对照框。",
+      "id": "P04",
+      "label": "县域体力从业者",
+      "title": "县域体力从业者",
+      "summary": "县域与外出务工一线操作：工时与现金到手、社保可感。",
       "tone": "示例框架",
+      "archetypeWeight": 9,
+      "needs": "工时与现金到手、耐用低价品、技能短训。",
+      "politicalFrame": "社保与最低工资可感；对金融/外贸宏观叙事弱参与。",
       "traits": {
-        "ses": "upper_mid",
-        "age": "adult",
-        "gender": "other",
-        "region": "west",
-        "education": "grad",
-        "politics": "left",
-        "urbanicity": "metro",
-        "occupation": "knowledge",
-        "religiosity": "secular",
-        "language": "bilingual_zh",
-        "media": "global_social",
-        "migration": "cross_border"
-      },
-      "estimateM": 6
+        "age": "age_early_career",
+        "gender": "gender_m",
+        "region": "region_cn",
+        "urbanicity": "urb_town",
+        "ses": "ses_low",
+        "education": "edu_secondary",
+        "occupation": "occ_manual",
+        "org_role": "role_employee",
+        "migration": "mig_internal",
+        "politics": "pol_redistribute",
+        "policy_stake": "stake_labor_tax",
+        "asset_exposure": "asset_cash",
+        "income_source": "inc_wage",
+        "state_relation": "state_market",
+        "media": "media_shortvideo",
+        "platform_power": "pp_none",
+        "risk_horizon": "risk_survival",
+        "geo_interest": "geo_local"
+      }
     },
     {
-      "id": "ex-manager-upper-midlife",
-      "title": "城市经营管理中年框架",
-      "summary": "偏高保障、管理经营岗位、务实折中立场的对照框。",
+      "id": "P05",
+      "label": "跨境供应链业主",
+      "title": "跨境供应链业主",
+      "summary": "人数少、利害尖：关税与出口管制可预期，要畅通供应链叙事。",
       "tone": "示例框架",
+      "archetypeWeight": 3,
+      "needs": "汇率/物流/合规服务、B2B 软件、风险对冲。",
+      "politicalFrame": "关税与出口管制可预期；要畅通供应链叙事。",
       "traits": {
-        "ses": "high",
-        "age": "midlife",
-        "gender": "male",
-        "region": "cn_mainland",
-        "education": "college",
-        "politics": "right",
-        "urbanicity": "city",
-        "occupation": "managerial",
-        "religiosity": "secular",
-        "language": "zh_mono",
-        "media": "broadcast",
-        "migration": "local"
-      },
-      "estimateM": 11
+        "age": "age_mid",
+        "gender": "gender_unspec",
+        "region": "region_cn",
+        "urbanicity": "urb_mega",
+        "ses": "ses_high",
+        "education": "edu_tertiary",
+        "occupation": "occ_trade_ops",
+        "org_role": "role_owner",
+        "migration": "mig_crossborder",
+        "politics": "pol_order_market",
+        "policy_stake": "stake_trade_reg",
+        "asset_exposure": "asset_mixed",
+        "income_source": "inc_business",
+        "state_relation": "state_adjacent",
+        "media": "media_longform",
+        "platform_power": "pp_mid",
+        "risk_horizon": "risk_tactical",
+        "geo_interest": "geo_supplychain"
+      }
     },
     {
-      "id": "ex-care-unpaid-elder",
-      "title": "无酬照护老年框架",
-      "summary": "家庭照护与未就业状态叠加、信息入口偏主流广电的对照框。",
+      "id": "P06",
+      "label": "短视频中腰部创作者",
+      "title": "短视频中腰部创作者",
+      "summary": "可见度高、体量中等：平台规则可活，少意识形态站队。",
       "tone": "示例框架",
+      "archetypeWeight": 4,
+      "needs": "流量工具、品牌招商、税筹与合规课。",
+      "politicalFrame": "平台规则与内容治理可活；少意识形态站队、多生存空间。",
       "traits": {
-        "ses": "lower_mid",
-        "age": "elder",
-        "gender": "female",
-        "region": "cn_mainland",
-        "education": "basic",
-        "politics": "center",
-        "urbanicity": "city",
-        "occupation": "care_unpaid",
-        "religiosity": "cultural",
-        "language": "zh_mono",
-        "media": "broadcast",
-        "migration": "local"
-      },
-      "estimateM": 27
+        "age": "age_early_career",
+        "gender": "gender_unspec",
+        "region": "region_cn",
+        "urbanicity": "urb_city",
+        "ses": "ses_mid",
+        "education": "edu_secondary",
+        "occupation": "occ_care_service",
+        "org_role": "role_self",
+        "migration": "mig_rooted",
+        "politics": "pol_disengaged",
+        "policy_stake": "stake_trade_reg",
+        "asset_exposure": "asset_cash",
+        "income_source": "inc_business",
+        "state_relation": "state_edge",
+        "media": "media_shortvideo",
+        "platform_power": "pp_mid",
+        "risk_horizon": "risk_tactical",
+        "geo_interest": "geo_national"
+      }
     },
     {
-      "id": "ex-sea-trade-adult",
-      "title": "东南亚商贸壮年框架",
-      "summary": "东南亚地区、经营取向、多语与垂直社群信息的对照框。",
+      "id": "P07",
+      "label": "发达市场专业移民",
+      "title": "发达市场专业移民",
+      "summary": "相对小众；移民与个税规则稳定，双锚政策敏感。",
       "tone": "示例框架",
+      "archetypeWeight": 2,
+      "needs": "跨境金融、身份续期服务、双语教育。",
+      "politicalFrame": "移民与个税规则稳定；母国与居住国政策双跟踪。",
       "traits": {
-        "ses": "mid",
-        "age": "adult",
-        "gender": "male",
-        "region": "sea",
-        "education": "secondary",
-        "politics": "center",
-        "urbanicity": "city",
-        "occupation": "managerial",
-        "religiosity": "practicing",
-        "language": "other",
-        "media": "niche_forum",
-        "migration": "cross_border"
-      },
-      "estimateM": 14
+        "age": "age_mid",
+        "gender": "gender_unspec",
+        "region": "region_developed_west",
+        "urbanicity": "urb_mega",
+        "ses": "ses_upper_mid",
+        "education": "edu_advanced",
+        "occupation": "occ_knowledge",
+        "org_role": "role_employee",
+        "migration": "mig_crossborder",
+        "politics": "pol_balanced",
+        "policy_stake": "stake_labor_tax",
+        "asset_exposure": "asset_equity",
+        "income_source": "inc_wage",
+        "state_relation": "state_market",
+        "media": "media_longform",
+        "platform_power": "pp_micro",
+        "risk_horizon": "risk_compound",
+        "geo_interest": "geo_diaspora"
+      }
     },
     {
-      "id": "ex-clerical-young-city",
-      "title": "城市文职青年框架",
-      "summary": "一般城市文职岗位、国内社交主入口、淡漠政治表达的对照框。",
+      "id": "P08",
+      "label": "乡村老年转移收入",
+      "title": "乡村老年转移收入",
+      "summary": "乡村老龄与转移支付叙事块：养老金与合作医疗。",
       "tone": "示例框架",
+      "archetypeWeight": 7,
+      "needs": "基础药械、亲属汇款通道、本地便利服务。",
+      "politicalFrame": "养老金与合作医疗；对城市资产党争议题远。",
       "traits": {
-        "ses": "mid",
-        "age": "young_adult",
-        "gender": "female",
-        "region": "cn_mainland",
-        "education": "college",
-        "politics": "apolitical",
-        "urbanicity": "city",
-        "occupation": "clerical",
-        "religiosity": "secular",
-        "language": "zh_mono",
-        "media": "domestic_social",
-        "migration": "internal"
-      },
-      "estimateM": 39
+        "age": "age_elder",
+        "gender": "gender_f",
+        "region": "region_cn",
+        "urbanicity": "urb_rural",
+        "ses": "ses_low",
+        "education": "edu_basic",
+        "occupation": "occ_none",
+        "org_role": "role_student_neet",
+        "migration": "mig_return",
+        "politics": "pol_redistribute",
+        "policy_stake": "stake_welfare",
+        "asset_exposure": "asset_none",
+        "income_source": "inc_transfer",
+        "state_relation": "state_adjacent",
+        "media": "media_offline_tv",
+        "platform_power": "pp_none",
+        "risk_horizon": "risk_survival",
+        "geo_interest": "geo_local"
+      }
+    },
+    {
+      "id": "P09",
+      "label": "县城教培/照护自雇",
+      "title": "县城教培/照护自雇",
+      "summary": "县域女性自雇照护/教培：行业准入可预期，兼顾家庭福利。",
+      "tone": "示例框架",
+      "archetypeWeight": 5,
+      "needs": "获客广告、灵活排班工具、合规转业路径。",
+      "politicalFrame": "行业准入与培训监管可预期；兼顾家庭福利。",
+      "traits": {
+        "age": "age_early_career",
+        "gender": "gender_f",
+        "region": "region_cn",
+        "urbanicity": "urb_town",
+        "ses": "ses_mid",
+        "education": "edu_tertiary",
+        "occupation": "occ_care_service",
+        "org_role": "role_self",
+        "migration": "mig_rooted",
+        "politics": "pol_balanced",
+        "policy_stake": "stake_trade_reg",
+        "asset_exposure": "asset_cash",
+        "income_source": "inc_business",
+        "state_relation": "state_market",
+        "media": "media_feed_social",
+        "platform_power": "pp_micro",
+        "risk_horizon": "risk_tactical",
+        "geo_interest": "geo_local"
+      }
+    },
+    {
+      "id": "P10",
+      "label": "高净值混合配置食利倾向",
+      "title": "高净值混合配置食利倾向",
+      "summary": "极薄头部框架：产权与人身/资产安全优先（框架表述，非实指谁）。",
+      "tone": "示例框架",
+      "archetypeWeight": 1,
+      "needs": "家族办公室类服务、身份与安全配置、高端医疗。",
+      "politicalFrame": "产权与人身/资产安全优先；对民粹再分配高度警觉（框架表述，非实指谁）。",
+      "traits": {
+        "age": "age_pre_retire",
+        "gender": "gender_unspec",
+        "region": "region_other",
+        "urbanicity": "urb_mega",
+        "ses": "ses_high",
+        "education": "edu_advanced",
+        "occupation": "occ_trade_ops",
+        "org_role": "role_owner",
+        "migration": "mig_crossborder",
+        "politics": "pol_order_market",
+        "policy_stake": "stake_security",
+        "asset_exposure": "asset_mixed",
+        "income_source": "inc_capital",
+        "state_relation": "state_market",
+        "media": "media_longform",
+        "platform_power": "pp_macro",
+        "risk_horizon": "risk_legacy",
+        "geo_interest": "geo_supplychain"
+      }
+    }
+  ],
+  "contingencyTables": [
+    {
+      "id": "age_x_asset_exposure",
+      "dimRow": "age",
+      "dimCol": "asset_exposure",
+      "unit": "relative_weight",
+      "narrative": "年龄 × 资产敞口：同龄人因有没有房/股分裂成不同政策与品类块。",
+      "rowOrder": [
+        "age_youth",
+        "age_early_career",
+        "age_mid",
+        "age_pre_retire",
+        "age_elder"
+      ],
+      "colOrder": [
+        "asset_none",
+        "asset_cash",
+        "asset_housing",
+        "asset_equity",
+        "asset_mixed"
+      ],
+      "values": [
+        {
+          "row": "age_youth",
+          "col": "asset_none",
+          "w": 12,
+          "uncertain": false
+        },
+        {
+          "row": "age_youth",
+          "col": "asset_cash",
+          "w": 4,
+          "uncertain": false
+        },
+        {
+          "row": "age_youth",
+          "col": "asset_housing",
+          "w": 1,
+          "uncertain": false
+        },
+        {
+          "row": "age_youth",
+          "col": "asset_equity",
+          "w": 1,
+          "uncertain": false
+        },
+        {
+          "row": "age_youth",
+          "col": "asset_mixed",
+          "w": 0,
+          "uncertain": false
+        },
+        {
+          "row": "age_early_career",
+          "col": "asset_none",
+          "w": 6,
+          "uncertain": false
+        },
+        {
+          "row": "age_early_career",
+          "col": "asset_cash",
+          "w": 10,
+          "uncertain": false
+        },
+        {
+          "row": "age_early_career",
+          "col": "asset_housing",
+          "w": 4,
+          "uncertain": false
+        },
+        {
+          "row": "age_early_career",
+          "col": "asset_equity",
+          "w": 2,
+          "uncertain": false
+        },
+        {
+          "row": "age_early_career",
+          "col": "asset_mixed",
+          "w": 1,
+          "uncertain": false
+        },
+        {
+          "row": "age_mid",
+          "col": "asset_none",
+          "w": 2,
+          "uncertain": false
+        },
+        {
+          "row": "age_mid",
+          "col": "asset_cash",
+          "w": 4,
+          "uncertain": false
+        },
+        {
+          "row": "age_mid",
+          "col": "asset_housing",
+          "w": 14,
+          "uncertain": true
+        },
+        {
+          "row": "age_mid",
+          "col": "asset_equity",
+          "w": 3,
+          "uncertain": false
+        },
+        {
+          "row": "age_mid",
+          "col": "asset_mixed",
+          "w": 6,
+          "uncertain": false
+        },
+        {
+          "row": "age_pre_retire",
+          "col": "asset_none",
+          "w": 1,
+          "uncertain": false
+        },
+        {
+          "row": "age_pre_retire",
+          "col": "asset_cash",
+          "w": 3,
+          "uncertain": false
+        },
+        {
+          "row": "age_pre_retire",
+          "col": "asset_housing",
+          "w": 6,
+          "uncertain": false
+        },
+        {
+          "row": "age_pre_retire",
+          "col": "asset_equity",
+          "w": 2,
+          "uncertain": false
+        },
+        {
+          "row": "age_pre_retire",
+          "col": "asset_mixed",
+          "w": 7,
+          "uncertain": false
+        },
+        {
+          "row": "age_elder",
+          "col": "asset_none",
+          "w": 5,
+          "uncertain": false
+        },
+        {
+          "row": "age_elder",
+          "col": "asset_cash",
+          "w": 3,
+          "uncertain": false
+        },
+        {
+          "row": "age_elder",
+          "col": "asset_housing",
+          "w": 2,
+          "uncertain": false
+        },
+        {
+          "row": "age_elder",
+          "col": "asset_equity",
+          "w": 0,
+          "uncertain": false
+        },
+        {
+          "row": "age_elder",
+          "col": "asset_mixed",
+          "w": 1,
+          "uncertain": false
+        }
+      ]
+    },
+    {
+      "id": "age_x_policy_stake",
+      "dimRow": "age",
+      "dimCol": "policy_stake",
+      "unit": "relative_weight",
+      "narrative": "年龄 × 政策利害：住房→劳动税→福利换挡。",
+      "rowOrder": [
+        "age_youth",
+        "age_early_career",
+        "age_mid",
+        "age_pre_retire",
+        "age_elder"
+      ],
+      "colOrder": [
+        "stake_welfare",
+        "stake_housing",
+        "stake_labor_tax",
+        "stake_trade_reg",
+        "stake_security"
+      ],
+      "values": [
+        {
+          "row": "age_youth",
+          "col": "stake_welfare",
+          "w": 2,
+          "uncertain": false
+        },
+        {
+          "row": "age_youth",
+          "col": "stake_housing",
+          "w": 9,
+          "uncertain": false
+        },
+        {
+          "row": "age_youth",
+          "col": "stake_labor_tax",
+          "w": 5,
+          "uncertain": false
+        },
+        {
+          "row": "age_youth",
+          "col": "stake_trade_reg",
+          "w": 1,
+          "uncertain": false
+        },
+        {
+          "row": "age_youth",
+          "col": "stake_security",
+          "w": 1,
+          "uncertain": false
+        },
+        {
+          "row": "age_early_career",
+          "col": "stake_welfare",
+          "w": 3,
+          "uncertain": false
+        },
+        {
+          "row": "age_early_career",
+          "col": "stake_housing",
+          "w": 5,
+          "uncertain": false
+        },
+        {
+          "row": "age_early_career",
+          "col": "stake_labor_tax",
+          "w": 8,
+          "uncertain": false
+        },
+        {
+          "row": "age_early_career",
+          "col": "stake_trade_reg",
+          "w": 5,
+          "uncertain": true
+        },
+        {
+          "row": "age_early_career",
+          "col": "stake_security",
+          "w": 2,
+          "uncertain": false
+        },
+        {
+          "row": "age_mid",
+          "col": "stake_welfare",
+          "w": 4,
+          "uncertain": false
+        },
+        {
+          "row": "age_mid",
+          "col": "stake_housing",
+          "w": 10,
+          "uncertain": false
+        },
+        {
+          "row": "age_mid",
+          "col": "stake_labor_tax",
+          "w": 6,
+          "uncertain": false
+        },
+        {
+          "row": "age_mid",
+          "col": "stake_trade_reg",
+          "w": 6,
+          "uncertain": false
+        },
+        {
+          "row": "age_mid",
+          "col": "stake_security",
+          "w": 3,
+          "uncertain": false
+        },
+        {
+          "row": "age_pre_retire",
+          "col": "stake_welfare",
+          "w": 8,
+          "uncertain": false
+        },
+        {
+          "row": "age_pre_retire",
+          "col": "stake_housing",
+          "w": 4,
+          "uncertain": false
+        },
+        {
+          "row": "age_pre_retire",
+          "col": "stake_labor_tax",
+          "w": 2,
+          "uncertain": false
+        },
+        {
+          "row": "age_pre_retire",
+          "col": "stake_trade_reg",
+          "w": 2,
+          "uncertain": false
+        },
+        {
+          "row": "age_pre_retire",
+          "col": "stake_security",
+          "w": 3,
+          "uncertain": false
+        },
+        {
+          "row": "age_elder",
+          "col": "stake_welfare",
+          "w": 7,
+          "uncertain": false
+        },
+        {
+          "row": "age_elder",
+          "col": "stake_housing",
+          "w": 1,
+          "uncertain": false
+        },
+        {
+          "row": "age_elder",
+          "col": "stake_labor_tax",
+          "w": 1,
+          "uncertain": false
+        },
+        {
+          "row": "age_elder",
+          "col": "stake_trade_reg",
+          "w": 0,
+          "uncertain": false
+        },
+        {
+          "row": "age_elder",
+          "col": "stake_security",
+          "w": 2,
+          "uncertain": false
+        }
+      ]
+    },
+    {
+      "id": "state_relation_x_policy_stake",
+      "dimRow": "state_relation",
+      "dimCol": "policy_stake",
+      "unit": "relative_weight",
+      "narrative": "体制关系 × 政策利害：谁怕牌照、谁怕养老金、谁怕关税。",
+      "rowOrder": [
+        "state_inside",
+        "state_adjacent",
+        "state_market",
+        "state_edge"
+      ],
+      "colOrder": [
+        "stake_welfare",
+        "stake_housing",
+        "stake_labor_tax",
+        "stake_trade_reg",
+        "stake_security"
+      ],
+      "values": [
+        {
+          "row": "state_inside",
+          "col": "stake_welfare",
+          "w": 6,
+          "uncertain": true
+        },
+        {
+          "row": "state_inside",
+          "col": "stake_housing",
+          "w": 2,
+          "uncertain": false
+        },
+        {
+          "row": "state_inside",
+          "col": "stake_labor_tax",
+          "w": 1,
+          "uncertain": false
+        },
+        {
+          "row": "state_inside",
+          "col": "stake_trade_reg",
+          "w": 1,
+          "uncertain": false
+        },
+        {
+          "row": "state_inside",
+          "col": "stake_security",
+          "w": 2,
+          "uncertain": false
+        },
+        {
+          "row": "state_adjacent",
+          "col": "stake_welfare",
+          "w": 5,
+          "uncertain": false
+        },
+        {
+          "row": "state_adjacent",
+          "col": "stake_housing",
+          "w": 2,
+          "uncertain": false
+        },
+        {
+          "row": "state_adjacent",
+          "col": "stake_labor_tax",
+          "w": 2,
+          "uncertain": false
+        },
+        {
+          "row": "state_adjacent",
+          "col": "stake_trade_reg",
+          "w": 6,
+          "uncertain": false
+        },
+        {
+          "row": "state_adjacent",
+          "col": "stake_security",
+          "w": 2,
+          "uncertain": false
+        },
+        {
+          "row": "state_market",
+          "col": "stake_welfare",
+          "w": 8,
+          "uncertain": false
+        },
+        {
+          "row": "state_market",
+          "col": "stake_housing",
+          "w": 18,
+          "uncertain": false
+        },
+        {
+          "row": "state_market",
+          "col": "stake_labor_tax",
+          "w": 14,
+          "uncertain": false
+        },
+        {
+          "row": "state_market",
+          "col": "stake_trade_reg",
+          "w": 8,
+          "uncertain": false
+        },
+        {
+          "row": "state_market",
+          "col": "stake_security",
+          "w": 4,
+          "uncertain": false
+        },
+        {
+          "row": "state_edge",
+          "col": "stake_welfare",
+          "w": 2,
+          "uncertain": false
+        },
+        {
+          "row": "state_edge",
+          "col": "stake_housing",
+          "w": 2,
+          "uncertain": false
+        },
+        {
+          "row": "state_edge",
+          "col": "stake_labor_tax",
+          "w": 3,
+          "uncertain": false
+        },
+        {
+          "row": "state_edge",
+          "col": "stake_trade_reg",
+          "w": 8,
+          "uncertain": false
+        },
+        {
+          "row": "state_edge",
+          "col": "stake_security",
+          "w": 4,
+          "uncertain": true
+        }
+      ]
+    },
+    {
+      "id": "income_source_x_asset_exposure",
+      "dimRow": "income_source",
+      "dimCol": "asset_exposure",
+      "unit": "relative_weight",
+      "narrative": "收入来源 × 资产敞口：工资党 vs 资产党的客群切割。",
+      "rowOrder": [
+        "inc_wage",
+        "inc_business",
+        "inc_capital",
+        "inc_transfer",
+        "inc_mixed"
+      ],
+      "colOrder": [
+        "asset_none",
+        "asset_cash",
+        "asset_housing",
+        "asset_equity",
+        "asset_mixed"
+      ],
+      "values": [
+        {
+          "row": "inc_wage",
+          "col": "asset_none",
+          "w": 10,
+          "uncertain": false
+        },
+        {
+          "row": "inc_wage",
+          "col": "asset_cash",
+          "w": 12,
+          "uncertain": false
+        },
+        {
+          "row": "inc_wage",
+          "col": "asset_housing",
+          "w": 16,
+          "uncertain": false
+        },
+        {
+          "row": "inc_wage",
+          "col": "asset_equity",
+          "w": 4,
+          "uncertain": false
+        },
+        {
+          "row": "inc_wage",
+          "col": "asset_mixed",
+          "w": 6,
+          "uncertain": false
+        },
+        {
+          "row": "inc_business",
+          "col": "asset_none",
+          "w": 3,
+          "uncertain": false
+        },
+        {
+          "row": "inc_business",
+          "col": "asset_cash",
+          "w": 8,
+          "uncertain": false
+        },
+        {
+          "row": "inc_business",
+          "col": "asset_housing",
+          "w": 4,
+          "uncertain": false
+        },
+        {
+          "row": "inc_business",
+          "col": "asset_equity",
+          "w": 2,
+          "uncertain": false
+        },
+        {
+          "row": "inc_business",
+          "col": "asset_mixed",
+          "w": 4,
+          "uncertain": false
+        },
+        {
+          "row": "inc_capital",
+          "col": "asset_none",
+          "w": 0,
+          "uncertain": false
+        },
+        {
+          "row": "inc_capital",
+          "col": "asset_cash",
+          "w": 1,
+          "uncertain": false
+        },
+        {
+          "row": "inc_capital",
+          "col": "asset_housing",
+          "w": 2,
+          "uncertain": false
+        },
+        {
+          "row": "inc_capital",
+          "col": "asset_equity",
+          "w": 3,
+          "uncertain": false
+        },
+        {
+          "row": "inc_capital",
+          "col": "asset_mixed",
+          "w": 4,
+          "uncertain": true
+        },
+        {
+          "row": "inc_transfer",
+          "col": "asset_none",
+          "w": 8,
+          "uncertain": false
+        },
+        {
+          "row": "inc_transfer",
+          "col": "asset_cash",
+          "w": 4,
+          "uncertain": false
+        },
+        {
+          "row": "inc_transfer",
+          "col": "asset_housing",
+          "w": 1,
+          "uncertain": false
+        },
+        {
+          "row": "inc_transfer",
+          "col": "asset_equity",
+          "w": 0,
+          "uncertain": false
+        },
+        {
+          "row": "inc_transfer",
+          "col": "asset_mixed",
+          "w": 1,
+          "uncertain": false
+        },
+        {
+          "row": "inc_mixed",
+          "col": "asset_none",
+          "w": 1,
+          "uncertain": false
+        },
+        {
+          "row": "inc_mixed",
+          "col": "asset_cash",
+          "w": 2,
+          "uncertain": false
+        },
+        {
+          "row": "inc_mixed",
+          "col": "asset_housing",
+          "w": 2,
+          "uncertain": false
+        },
+        {
+          "row": "inc_mixed",
+          "col": "asset_equity",
+          "w": 1,
+          "uncertain": false
+        },
+        {
+          "row": "inc_mixed",
+          "col": "asset_mixed",
+          "w": 1,
+          "uncertain": false
+        }
+      ]
+    },
+    {
+      "id": "org_role_x_risk_horizon",
+      "dimRow": "org_role",
+      "dimCol": "risk_horizon",
+      "unit": "relative_weight",
+      "narrative": "组织角色 × 风险时间偏好：能不能谈长期品与订阅。",
+      "rowOrder": [
+        "role_student_neet",
+        "role_employee",
+        "role_manager",
+        "role_self",
+        "role_owner"
+      ],
+      "colOrder": [
+        "risk_survival",
+        "risk_tactical",
+        "risk_compound",
+        "risk_legacy"
+      ],
+      "values": [
+        {
+          "row": "role_student_neet",
+          "col": "risk_survival",
+          "w": 8,
+          "uncertain": false
+        },
+        {
+          "row": "role_student_neet",
+          "col": "risk_tactical",
+          "w": 3,
+          "uncertain": false
+        },
+        {
+          "row": "role_student_neet",
+          "col": "risk_compound",
+          "w": 1,
+          "uncertain": false
+        },
+        {
+          "row": "role_student_neet",
+          "col": "risk_legacy",
+          "w": 1,
+          "uncertain": false
+        },
+        {
+          "row": "role_employee",
+          "col": "risk_survival",
+          "w": 10,
+          "uncertain": false
+        },
+        {
+          "row": "role_employee",
+          "col": "risk_tactical",
+          "w": 14,
+          "uncertain": false
+        },
+        {
+          "row": "role_employee",
+          "col": "risk_compound",
+          "w": 18,
+          "uncertain": false
+        },
+        {
+          "row": "role_employee",
+          "col": "risk_legacy",
+          "w": 4,
+          "uncertain": false
+        },
+        {
+          "row": "role_manager",
+          "col": "risk_survival",
+          "w": 1,
+          "uncertain": false
+        },
+        {
+          "row": "role_manager",
+          "col": "risk_tactical",
+          "w": 3,
+          "uncertain": false
+        },
+        {
+          "row": "role_manager",
+          "col": "risk_compound",
+          "w": 4,
+          "uncertain": false
+        },
+        {
+          "row": "role_manager",
+          "col": "risk_legacy",
+          "w": 3,
+          "uncertain": false
+        },
+        {
+          "row": "role_self",
+          "col": "risk_survival",
+          "w": 4,
+          "uncertain": false
+        },
+        {
+          "row": "role_self",
+          "col": "risk_tactical",
+          "w": 10,
+          "uncertain": true
+        },
+        {
+          "row": "role_self",
+          "col": "risk_compound",
+          "w": 2,
+          "uncertain": false
+        },
+        {
+          "row": "role_self",
+          "col": "risk_legacy",
+          "w": 1,
+          "uncertain": false
+        },
+        {
+          "row": "role_owner",
+          "col": "risk_survival",
+          "w": 1,
+          "uncertain": false
+        },
+        {
+          "row": "role_owner",
+          "col": "risk_tactical",
+          "w": 6,
+          "uncertain": false
+        },
+        {
+          "row": "role_owner",
+          "col": "risk_compound",
+          "w": 3,
+          "uncertain": false
+        },
+        {
+          "row": "role_owner",
+          "col": "risk_legacy",
+          "w": 3,
+          "uncertain": false
+        }
+      ]
     }
   ]
 }
