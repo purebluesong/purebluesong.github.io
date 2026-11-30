@@ -38,7 +38,105 @@
       "risk_horizon"
     ],
     "nProfiles": 412,
-    "nBuckets": 56
+    "nBuckets": 56,
+    "region": "中国大陆",
+    "regionId": "region_cn",
+    "jointSource": {
+      "sourceShort": "IPF加权骨架",
+      "nature": "estimate",
+      "estimate": true,
+      "note": "不等权骨架求和归一后 IPF/孪生切权对齐硬边际"
+    },
+    "sourcesPrimary": [
+      "七人普2020公报",
+      "人口普查年鉴五岁组"
+    ],
+    "dimensionSources": [
+      {
+        "id": "age",
+        "sourceShort": "七普五岁组",
+        "nature": "mapped",
+        "estimate": true,
+        "note": "五岁组→生命周期档后 18+ 归一"
+      },
+      {
+        "id": "urbanicity",
+        "sourceShort": "七普城乡",
+        "nature": "mixed",
+        "estimate": true,
+        "note": "乡村硬锚；mega/city/town 城镇内映射"
+      },
+      {
+        "id": "education",
+        "sourceShort": "七普教育",
+        "nature": "mapped",
+        "estimate": true,
+        "note": "18+ 映射；edu_advanced 估档"
+      },
+      {
+        "id": "occupation",
+        "sourceShort": "就业统计",
+        "nature": "mapped",
+        "estimate": true,
+        "note": "年鉴职业构成→taxonomy 六档"
+      },
+      {
+        "id": "media",
+        "sourceShort": "CNNIC/主入口",
+        "nature": "mapped",
+        "estimate": true,
+        "note": "主信息入口先验；非使用率直出"
+      },
+      {
+        "id": "ses",
+        "sourceShort": "住户调查五等份",
+        "nature": "mapped",
+        "estimate": true,
+        "note": "收入五等份硬锚映射到四档"
+      },
+      {
+        "id": "asset_exposure",
+        "sourceShort": "CHFS先验",
+        "nature": "mapped",
+        "estimate": true,
+        "note": "主导敞口互斥构造；待微数据"
+      },
+      {
+        "id": "income_source",
+        "sourceShort": "统计局可支配收入",
+        "nature": "mapped",
+        "estimate": true,
+        "note": "总量结构→个人主来源"
+      },
+      {
+        "id": "state_relation",
+        "sourceShort": "编制/国企代理",
+        "nature": "framework",
+        "estimate": true,
+        "note": "低置信敏感代理；禁止实名贴标"
+      },
+      {
+        "id": "policy_stake",
+        "sourceShort": "利害规则推断",
+        "nature": "framework",
+        "estimate": true,
+        "note": "由资产×收入×职业×年龄规则主档"
+      },
+      {
+        "id": "org_role",
+        "sourceShort": "就业身份",
+        "nature": "mapped",
+        "estimate": true,
+        "note": "城镇就业身份+乡村自雇映射"
+      },
+      {
+        "id": "risk_horizon",
+        "sourceShort": "框架时间尺度",
+        "nature": "framework",
+        "estimate": true,
+        "note": "年龄×SES×资产先验；非态度调查直出"
+      }
+    ]
   },
   "dimensions": [
     {
@@ -53,37 +151,51 @@
           "label": "青年",
           "definition": "周岁 18–24（含 18、含 24）。",
           "source": "硬边际 lifecycle；七普五岁组→18+ 归一",
-          "definitionFull": "周岁 18–24（含 18、含 24）。（硬边际 lifecycle；七普五岁组→18+ 归一）"
+          "definitionFull": "周岁 18–24（含 18、含 24）。（硬边际 lifecycle；七普五岁组→18+ 归一）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "age_early_career",
           "label": "职业早期",
           "definition": "周岁 25–34。",
           "source": "同上",
-          "definitionFull": "周岁 25–34。（同上）"
+          "definitionFull": "周岁 25–34。（同上）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "age_mid",
           "label": "中年",
           "definition": "周岁 35–49。",
           "source": "同上",
-          "definitionFull": "周岁 35–49。（同上）"
+          "definitionFull": "周岁 35–49。（同上）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "age_pre_retire",
           "label": "临退",
           "definition": "周岁 50–64。",
           "source": "同上",
-          "definitionFull": "周岁 50–64。（同上）"
+          "definitionFull": "周岁 50–64。（同上）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "age_elder",
           "label": "老年",
           "definition": "周岁 65+。",
           "source": "同上；对齐普查 65+ 口径方向",
-          "definitionFull": "周岁 65+。（同上；对齐普查 65+ 口径方向）"
+          "definitionFull": "周岁 65+。（同上；对齐普查 65+ 口径方向）",
+          "estimate": true,
+          "nature": "mapped"
         }
-      ]
+      ],
+      "sourceShort": "七普五岁组",
+      "nature": "mapped",
+      "estimate": true,
+      "sourceNote": "五岁组→生命周期档后 18+ 归一"
     },
     {
       "id": "urbanicity",
@@ -97,30 +209,42 @@
           "label": "超大/一线都会",
           "definition": "常住在 一线都会及强通勤圈（中国示意：北上广深+强都会圈）；全国目标份额约 12%（城镇内映射）。",
           "source": "七普城镇硬锚下的映射拆分",
-          "definitionFull": "常住在 一线都会及强通勤圈（中国示意：北上广深+强都会圈）；全国目标份额约 12%（城镇内映射）。（七普城镇硬锚下的映射拆分）"
+          "definitionFull": "常住在 一线都会及强通勤圈（中国示意：北上广深+强都会圈）；全国目标份额约 12%（城镇内映射）。（七普城镇硬锚下的映射拆分）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "urb_city",
           "label": "一般城市",
           "definition": "常住在 地级及以上城市建成区，且不归入 mega。",
           "source": "同上；置信中",
-          "definitionFull": "常住在 地级及以上城市建成区，且不归入 mega。（同上；置信中）"
+          "definitionFull": "常住在 地级及以上城市建成区，且不归入 mega。（同上；置信中）",
+          "estimate": true,
+          "nature": "mixed"
         },
         {
           "id": "urb_town",
           "label": "县城/镇",
           "definition": "常住在 县城或建制镇（城镇 residual：城镇 − mega − city）。",
           "source": "同上",
-          "definitionFull": "常住在 县城或建制镇（城镇 residual：城镇 − mega − city）。（同上）"
+          "definitionFull": "常住在 县城或建制镇（城镇 residual：城镇 − mega − city）。（同上）",
+          "estimate": true,
+          "nature": "mixed"
         },
         {
           "id": "urb_rural",
           "label": "乡村",
           "definition": "常住在 乡村（七普乡村口径 36.11% 硬锚）。",
           "source": "七普公报第七号",
-          "definitionFull": "常住在 乡村（七普乡村口径 36.11% 硬锚）。（七普公报第七号）"
+          "definitionFull": "常住在 乡村（七普乡村口径 36.11% 硬锚）。（七普公报第七号）",
+          "estimate": false,
+          "nature": "hard"
         }
-      ]
+      ],
+      "sourceShort": "七普城乡",
+      "nature": "mixed",
+      "estimate": true,
+      "sourceNote": "乡村硬锚；mega/city/town 城镇内映射"
     },
     {
       "id": "education",
@@ -134,30 +258,42 @@
           "label": "基础教育及以下",
           "definition": "最高学历为 初中及以下（含小学、未上过学、义务教育未完成）。",
           "source": "七普受教育口径映射",
-          "definitionFull": "最高学历为 初中及以下（含小学、未上过学、义务教育未完成）。（七普受教育口径映射）"
+          "definitionFull": "最高学历为 初中及以下（含小学、未上过学、义务教育未完成）。（七普受教育口径映射）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "edu_secondary",
           "label": "高中/中职",
           "definition": "最高学历为 高中或中等职业教育（含技校/中专），未完成大专。",
           "source": "同上",
-          "definitionFull": "最高学历为 高中或中等职业教育（含技校/中专），未完成大专。（同上）"
+          "definitionFull": "最高学历为 高中或中等职业教育（含技校/中专），未完成大专。（同上）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "edu_tertiary",
           "label": "高等教育",
           "definition": "最高学历为 大学专科或本科（不含研究生）。",
           "source": "对齐劳动年龄大专及以上量级",
-          "definitionFull": "最高学历为 大学专科或本科（不含研究生）。（对齐劳动年龄大专及以上量级）"
+          "definitionFull": "最高学历为 大学专科或本科（不含研究生）。（对齐劳动年龄大专及以上量级）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "edu_advanced",
           "label": "研究生+",
           "definition": "最高学历为 硕士、博士或同等研究训练。",
           "source": "估档；待微数据",
-          "definitionFull": "最高学历为 硕士、博士或同等研究训练。（估档；待微数据）"
+          "definitionFull": "最高学历为 硕士、博士或同等研究训练。（估档；待微数据）",
+          "estimate": true,
+          "nature": "estimate"
         }
-      ]
+      ],
+      "sourceShort": "七普教育",
+      "nature": "mapped",
+      "estimate": true,
+      "sourceNote": "18+ 映射；edu_advanced 估档"
     },
     {
       "id": "occupation",
@@ -171,44 +307,60 @@
           "label": "体力/一线操作",
           "definition": "主业为 制造、建筑、物流仓储、农业操作、现场操作 等体力/一线岗。",
           "source": "就业统计映射",
-          "definitionFull": "主业为 制造、建筑、物流仓储、农业操作、现场操作 等体力/一线岗。（就业统计映射）"
+          "definitionFull": "主业为 制造、建筑、物流仓储、农业操作、现场操作 等体力/一线岗。（就业统计映射）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "occ_care_service",
           "label": "照护与本地服务",
           "definition": "主业为 照护、家政、餐饮零售、教育/医疗一线服务、本地生活服务。",
           "source": "同上",
-          "definitionFull": "主业为 照护、家政、餐饮零售、教育/医疗一线服务、本地生活服务。（同上）"
+          "definitionFull": "主业为 照护、家政、餐饮零售、教育/医疗一线服务、本地生活服务。（同上）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "occ_knowledge",
           "label": "知识/专业技术",
           "definition": "主业为 工程、研发、设计、法律/会计等专业服务、专业技术岗（非公共行政主标签）。",
           "source": "同上",
-          "definitionFull": "主业为 工程、研发、设计、法律/会计等专业服务、专业技术岗（非公共行政主标签）。（同上）"
+          "definitionFull": "主业为 工程、研发、设计、法律/会计等专业服务、专业技术岗（非公共行政主标签）。（同上）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "occ_trade_ops",
           "label": "商务运营",
           "definition": "主业为 销售、市场、运营、供应链、商务支持、贸易相关 岗位。",
           "source": "同上",
-          "definitionFull": "主业为 销售、市场、运营、供应链、商务支持、贸易相关 岗位。（同上）"
+          "definitionFull": "主业为 销售、市场、运营、供应链、商务支持、贸易相关 岗位。（同上）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "occ_public",
           "label": "公共部门岗",
           "definition": "主业工种落在 党政机关、事业单位、公共机构常规岗（工种视角；编制关系另见 state_relation）。",
           "source": "同上",
-          "definitionFull": "主业工种落在 党政机关、事业单位、公共机构常规岗（工种视角；编制关系另见 state_relation）。（同上）"
+          "definitionFull": "主业工种落在 党政机关、事业单位、公共机构常规岗（工种视角；编制关系另见 state_relation）。（同上）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "occ_none",
           "label": "非就业主业",
           "definition": "主状态为 在校学生、退休、家务主业、或长期无业/NEET，无上述就业主业。",
           "source": "18+ 非就业份额映射",
-          "definitionFull": "主状态为 在校学生、退休、家务主业、或长期无业/NEET，无上述就业主业。（18+ 非就业份额映射）"
+          "definitionFull": "主状态为 在校学生、退休、家务主业、或长期无业/NEET，无上述就业主业。（18+ 非就业份额映射）",
+          "estimate": true,
+          "nature": "mapped"
         }
-      ]
+      ],
+      "sourceShort": "就业统计",
+      "nature": "mapped",
+      "estimate": true,
+      "sourceNote": "年鉴职业构成→taxonomy 六档"
     },
     {
       "id": "media",
@@ -222,37 +374,51 @@
           "label": "短视频主场",
           "definition": "日常信息/娱乐 时长或频次最高 的入口为短视频平台。",
           "source": "主入口判定；硬边际先验",
-          "definitionFull": "日常信息/娱乐 时长或频次最高 的入口为短视频平台。（主入口判定；硬边际先验）"
+          "definitionFull": "日常信息/娱乐 时长或频次最高 的入口为短视频平台。（主入口判定；硬边际先验）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "media_feed_social",
           "label": "信息流/社交",
           "definition": "主入口为 社交网络或算法信息流（非短视频主导）。",
           "source": "同上",
-          "definitionFull": "主入口为 社交网络或算法信息流（非短视频主导）。（同上）"
+          "definitionFull": "主入口为 社交网络或算法信息流（非短视频主导）。（同上）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "media_longform",
           "label": "长内容/专业媒",
           "definition": "主入口为 长文、专业媒体、深度音视频或资讯客户端。",
           "source": "同上",
-          "definitionFull": "主入口为 长文、专业媒体、深度音视频或资讯客户端。（同上）"
+          "definitionFull": "主入口为 长文、专业媒体、深度音视频或资讯客户端。（同上）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "media_offline_tv",
           "label": "电视/线下口碑",
           "definition": "主入口为 电视广播或身边口碑/线下社群，数字主场弱。",
           "source": "同上",
-          "definitionFull": "主入口为 电视广播或身边口碑/线下社群，数字主场弱。（同上）"
+          "definitionFull": "主入口为 电视广播或身边口碑/线下社群，数字主场弱。（同上）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "media_mixed",
           "label": "多栖",
           "definition": "多入口并行， 无单一入口占比过半（或难分主次）。",
           "source": "同上",
-          "definitionFull": "多入口并行， 无单一入口占比过半（或难分主次）。（同上）"
+          "definitionFull": "多入口并行， 无单一入口占比过半（或难分主次）。（同上）",
+          "estimate": true,
+          "nature": "mapped"
         }
-      ]
+      ],
+      "sourceShort": "CNNIC/主入口",
+      "nature": "mapped",
+      "estimate": true,
+      "sourceNote": "主信息入口先验；非使用率直出"
     },
     {
       "id": "ses",
@@ -266,30 +432,42 @@
           "label": "低资源",
           "definition": "抗风险缓冲薄：大额支出常需借贷或亲友援助；中国示意对应成年人口资源分布约 后 40%。",
           "source": "框架映射；硬边际先验",
-          "definitionFull": "抗风险缓冲薄：大额支出常需借贷或亲友援助；中国示意对应成年人口资源分布约 后 40%。（框架映射；硬边际先验）"
+          "definitionFull": "抗风险缓冲薄：大额支出常需借贷或亲友援助；中国示意对应成年人口资源分布约 后 40%。（框架映射；硬边际先验）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "ses_mid",
           "label": "中等",
           "definition": "有规划性储蓄，但重大冲击仍吃力；示意约 中间 20%。",
           "source": "同上",
-          "definitionFull": "有规划性储蓄，但重大冲击仍吃力；示意约 中间 20%。（同上）"
+          "definitionFull": "有规划性储蓄，但重大冲击仍吃力；示意约 中间 20%。（同上）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "ses_upper_mid",
           "label": "中上",
           "definition": "可选消费与配置空间明显，抗常规冲击较强；示意约 次高 20%。",
           "source": "同上",
-          "definitionFull": "可选消费与配置空间明显，抗常规冲击较强；示意约 次高 20%。（同上）"
+          "definitionFull": "可选消费与配置空间明显，抗常规冲击较强；示意约 次高 20%。（同上）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "ses_high",
           "label": "高资源",
           "definition": "厚缓冲，生存性消费无虞；示意约 顶 20%。",
           "source": "同上",
-          "definitionFull": "厚缓冲，生存性消费无虞；示意约 顶 20%。（同上）"
+          "definitionFull": "厚缓冲，生存性消费无虞；示意约 顶 20%。（同上）",
+          "estimate": true,
+          "nature": "mapped"
         }
-      ]
+      ],
+      "sourceShort": "住户调查五等份",
+      "nature": "mapped",
+      "estimate": true,
+      "sourceNote": "收入五等份硬锚映射到四档"
     },
     {
       "id": "asset_exposure",
@@ -303,37 +481,51 @@
           "label": "近无资产",
           "definition": "无可观净房产且无可观金融资产（示意：净房产与金融投资合计 接近 0 或可忽略）。",
           "source": "CHFS 主导敞口先验",
-          "definitionFull": "无可观净房产且无可观金融资产（示意：净房产与金融投资合计 接近 0 或可忽略）。（CHFS 主导敞口先验）"
+          "definitionFull": "无可观净房产且无可观金融资产（示意：净房产与金融投资合计 接近 0 或可忽略）。（CHFS 主导敞口先验）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "asset_cash",
           "label": "现金/存款主导",
           "definition": "可投资产以 存款/货币基金等流动性 为主；无自有住房主导，权益仓位可忽略。",
           "source": "同上",
-          "definitionFull": "可投资产以 存款/货币基金等流动性 为主；无自有住房主导，权益仓位可忽略。（同上）"
+          "definitionFull": "可投资产以 存款/货币基金等流动性 为主；无自有住房主导，权益仓位可忽略。（同上）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "asset_housing",
           "label": "房产主导",
           "definition": "家庭净财富与杠杆 主要绑在住房（有房且房产权重大于其他金融资产）。",
           "source": "同上",
-          "definitionFull": "家庭净财富与杠杆 主要绑在住房（有房且房产权重大于其他金融资产）。（同上）"
+          "definitionFull": "家庭净财富与杠杆 主要绑在住房（有房且房产权重大于其他金融资产）。（同上）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "asset_equity",
           "label": "权益/理财主导",
           "definition": "股市、基金等 市场化权益 敞口显著，且大于房产净敞口（或无房而权益主导）。",
           "source": "同上",
-          "definitionFull": "股市、基金等 市场化权益 敞口显著，且大于房产净敞口（或无房而权益主导）。（同上）"
+          "definitionFull": "股市、基金等 市场化权益 敞口显著，且大于房产净敞口（或无房而权益主导）。（同上）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "asset_mixed",
           "label": "混合配置",
           "definition": "住房、权益、现金中 至少两类均不可忽略（无一单项压倒性主导）。",
           "source": "同上",
-          "definitionFull": "住房、权益、现金中 至少两类均不可忽略（无一单项压倒性主导）。（同上）"
+          "definitionFull": "住房、权益、现金中 至少两类均不可忽略（无一单项压倒性主导）。（同上）",
+          "estimate": true,
+          "nature": "mapped"
         }
-      ]
+      ],
+      "sourceShort": "CHFS先验",
+      "nature": "mapped",
+      "estimate": true,
+      "sourceNote": "主导敞口互斥构造；待微数据"
     },
     {
       "id": "income_source",
@@ -347,37 +539,51 @@
           "label": "工资薪金",
           "definition": "主收入（示意 ≥50% 现金流）来自受雇工资薪金。",
           "source": "收入来源结构约定",
-          "definitionFull": "主收入（示意 ≥50% 现金流）来自受雇工资薪金。（收入来源结构约定）"
+          "definitionFull": "主收入（示意 ≥50% 现金流）来自受雇工资薪金。（收入来源结构约定）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "inc_business",
           "label": "经营所得",
           "definition": "主收入来自生意、个体经营或经营性净收入。",
           "source": "同上",
-          "definitionFull": "主收入来自生意、个体经营或经营性净收入。（同上）"
+          "definitionFull": "主收入来自生意、个体经营或经营性净收入。（同上）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "inc_capital",
           "label": "租金/投资",
           "definition": "主收入来自租金、股息、投资收益等资产性收入。",
           "source": "同上",
-          "definitionFull": "主收入来自租金、股息、投资收益等资产性收入。（同上）"
+          "definitionFull": "主收入来自租金、股息、投资收益等资产性收入。（同上）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "inc_transfer",
           "label": "转移支付",
           "definition": "主收入来自养老金、救济、政策性补贴或家庭转移。",
           "source": "同上",
-          "definitionFull": "主收入来自养老金、救济、政策性补贴或家庭转移。（同上）"
+          "definitionFull": "主收入来自养老金、救济、政策性补贴或家庭转移。（同上）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "inc_mixed",
           "label": "混合来源",
           "definition": "上述类型中 两类及以上各自 ≥约 25%，无单一主源。",
           "source": "同上",
-          "definitionFull": "上述类型中 两类及以上各自 ≥约 25%，无单一主源。（同上）"
+          "definitionFull": "上述类型中 两类及以上各自 ≥约 25%，无单一主源。（同上）",
+          "estimate": true,
+          "nature": "mapped"
         }
-      ]
+      ],
+      "sourceShort": "统计局可支配收入",
+      "nature": "mapped",
+      "estimate": true,
+      "sourceNote": "总量结构→个人主来源"
     },
     {
       "id": "state_relation",
@@ -391,30 +597,42 @@
           "label": "体制内核心",
           "definition": "本人主业具有 编制/公务员/强事业单位 身份，或同等强公共部门依附且规则内运行。",
           "source": "框架代理；目标约 8%",
-          "definitionFull": "本人主业具有 编制/公务员/强事业单位 身份，或同等强公共部门依附且规则内运行。（框架代理；目标约 8%）"
+          "definitionFull": "本人主业具有 编制/公务员/强事业单位 身份，或同等强公共部门依附且规则内运行。（框架代理；目标约 8%）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "state_adjacent",
           "label": "体制依附/承包",
           "definition": "收入或业务 强依赖 公共订单、许可、国企分包或事业单位生态，但非编制核心。",
           "source": "同上；目标约 15%",
-          "definitionFull": "收入或业务 强依赖 公共订单、许可、国企分包或事业单位生态，但非编制核心。（同上；目标约 15%）"
+          "definitionFull": "收入或业务 强依赖 公共订单、许可、国企分包或事业单位生态，但非编制核心。（同上；目标约 15%）",
+          "estimate": true,
+          "nature": "framework"
         },
         {
           "id": "state_market",
           "label": "市场独立",
           "definition": "收入与合规主要走 市场竞争，对公共订单/编制弱依附。",
           "source": "同上；目标约 65%",
-          "definitionFull": "收入与合规主要走 市场竞争，对公共订单/编制弱依附。（同上；目标约 65%）"
+          "definitionFull": "收入与合规主要走 市场竞争，对公共订单/编制弱依附。（同上；目标约 65%）",
+          "estimate": true,
+          "nature": "framework"
         },
         {
           "id": "state_edge",
           "label": "边缘/摩擦",
           "definition": "与监管或公共叙事常处 张力/灰色地带（平台边缘用工、强监管摩擦行业等示意）。",
           "source": "同上；目标约 12%",
-          "definitionFull": "与监管或公共叙事常处 张力/灰色地带（平台边缘用工、强监管摩擦行业等示意）。（同上；目标约 12%）"
+          "definitionFull": "与监管或公共叙事常处 张力/灰色地带（平台边缘用工、强监管摩擦行业等示意）。（同上；目标约 12%）",
+          "estimate": true,
+          "nature": "framework"
         }
-      ]
+      ],
+      "sourceShort": "编制/国企代理",
+      "nature": "framework",
+      "estimate": true,
+      "sourceNote": "低置信敏感代理；禁止实名贴标"
     },
     {
       "id": "policy_stake",
@@ -428,37 +646,51 @@
           "label": "福利与保障",
           "definition": "若只能改一类政策，社保/补贴/基本公共服务可及 对其效用影响最大。",
           "source": "主利害单选规则",
-          "definitionFull": "若只能改一类政策，社保/补贴/基本公共服务可及 对其效用影响最大。（主利害单选规则）"
+          "definitionFull": "若只能改一类政策，社保/补贴/基本公共服务可及 对其效用影响最大。（主利害单选规则）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "stake_housing",
           "label": "住房与土地",
           "definition": "房价、房租、限购、土地/物业规则变动对其效用影响最大。",
           "source": "同上",
-          "definitionFull": "房价、房租、限购、土地/物业规则变动对其效用影响最大。（同上）"
+          "definitionFull": "房价、房租、限购、土地/物业规则变动对其效用影响最大。（同上）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "stake_labor_tax",
           "label": "劳动与税负",
           "definition": "个税、社保费率、工时/劳动法变动对其效用影响最大。",
           "source": "同上",
-          "definitionFull": "个税、社保费率、工时/劳动法变动对其效用影响最大。（同上）"
+          "definitionFull": "个税、社保费率、工时/劳动法变动对其效用影响最大。（同上）",
+          "estimate": true,
+          "nature": "framework"
         },
         {
           "id": "stake_trade_reg",
           "label": "贸易与行业管制",
           "definition": "关税、牌照、平台/行业监管、进出口规则变动影响最大。",
           "source": "同上",
-          "definitionFull": "关税、牌照、平台/行业监管、进出口规则变动影响最大。（同上）"
+          "definitionFull": "关税、牌照、平台/行业监管、进出口规则变动影响最大。（同上）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "stake_security",
           "label": "安全与秩序",
           "definition": "治安、国安、边境与社会秩序相关规则变动影响最大。",
           "source": "同上",
-          "definitionFull": "治安、国安、边境与社会秩序相关规则变动影响最大。（同上）"
+          "definitionFull": "治安、国安、边境与社会秩序相关规则变动影响最大。（同上）",
+          "estimate": true,
+          "nature": "mapped"
         }
-      ]
+      ],
+      "sourceShort": "利害规则推断",
+      "nature": "framework",
+      "estimate": true,
+      "sourceNote": "由资产×收入×职业×年龄规则主档"
     },
     {
       "id": "org_role",
@@ -472,37 +704,51 @@
           "label": "学生/无业",
           "definition": "不在雇佣合同、自雇经营或业主控制结构中（学生、家务、退休无管理岗、NEET）。",
           "source": "劳动参与/角色约定",
-          "definitionFull": "不在雇佣合同、自雇经营或业主控制结构中（学生、家务、退休无管理岗、NEET）。（劳动参与/角色约定）"
+          "definitionFull": "不在雇佣合同、自雇经营或业主控制结构中（学生、家务、退休无管理岗、NEET）。（劳动参与/角色约定）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "role_employee",
           "label": "雇员",
           "definition": "受雇执行工作，无正式管理幅度（不管人或编制）。",
           "source": "同上",
-          "definitionFull": "受雇执行工作，无正式管理幅度（不管人或编制）。（同上）"
+          "definitionFull": "受雇执行工作，无正式管理幅度（不管人或编制）。（同上）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "role_manager",
           "label": "管理者",
           "definition": "对他人绩效/班组/编制有 正式管理权责（含中基层管理）。",
           "source": "同上",
-          "definitionFull": "对他人绩效/班组/编制有 正式管理权责（含中基层管理）。（同上）"
+          "definitionFull": "对他人绩效/班组/编制有 正式管理权责（含中基层管理）。（同上）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "role_self",
           "label": "自雇/自由职业",
           "definition": "个人接单或个体经营；雇员规模可忽略（示意 <5 人 或无雇员）。",
           "source": "同上",
-          "definitionFull": "个人接单或个体经营；雇员规模可忽略（示意 <5 人 或无雇员）。（同上）"
+          "definitionFull": "个人接单或个体经营；雇员规模可忽略（示意 <5 人 或无雇员）。（同上）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "role_owner",
           "label": "业主/控股",
           "definition": "对企业/门店/资产组合有 控制权或控股决策权（含雇主）。",
           "source": "同上",
-          "definitionFull": "对企业/门店/资产组合有 控制权或控股决策权（含雇主）。（同上）"
+          "definitionFull": "对企业/门店/资产组合有 控制权或控股决策权（含雇主）。（同上）",
+          "estimate": true,
+          "nature": "mapped"
         }
-      ]
+      ],
+      "sourceShort": "就业身份",
+      "nature": "mapped",
+      "estimate": true,
+      "sourceNote": "城镇就业身份+乡村自雇映射"
     },
     {
       "id": "risk_horizon",
@@ -516,30 +762,42 @@
           "label": "短视生存",
           "definition": "规划视界约 数周–数月内现金流；难接受长期锁仓或延期满足。",
           "source": "框架时间尺度",
-          "definitionFull": "规划视界约 数周–数月内现金流；难接受长期锁仓或延期满足。（框架时间尺度）"
+          "definitionFull": "规划视界约 数周–数月内现金流；难接受长期锁仓或延期满足。（框架时间尺度）",
+          "estimate": true,
+          "nature": "mapped"
         },
         {
           "id": "risk_tactical",
           "label": "战术周期",
           "definition": "主规划视界约 数月–2/3 年（项目/合同/技能周期）。",
           "source": "同上",
-          "definitionFull": "主规划视界约 数月–2/3 年（项目/合同/技能周期）。（同上）"
+          "definitionFull": "主规划视界约 数月–2/3 年（项目/合同/技能周期）。（同上）",
+          "estimate": true,
+          "nature": "framework"
         },
         {
           "id": "risk_compound",
           "label": "长期复利",
           "definition": "可接受 5 年+ 持有与延期满足（投资/职业复利）。",
           "source": "同上",
-          "definitionFull": "可接受 5 年+ 持有与延期满足（投资/职业复利）。（同上）"
+          "definitionFull": "可接受 5 年+ 持有与延期满足（投资/职业复利）。（同上）",
+          "estimate": true,
+          "nature": "framework"
         },
         {
           "id": "risk_legacy",
           "label": "代际传承",
           "definition": "决策显式纳入 子女教育/婚房/遗产 等代际尺度（常 ≥10 年叙事）。",
           "source": "同上",
-          "definitionFull": "决策显式纳入 子女教育/婚房/遗产 等代际尺度（常 ≥10 年叙事）。（同上）"
+          "definitionFull": "决策显式纳入 子女教育/婚房/遗产 等代际尺度（常 ≥10 年叙事）。（同上）",
+          "estimate": true,
+          "nature": "framework"
         }
-      ]
+      ],
+      "sourceShort": "框架时间尺度",
+      "nature": "framework",
+      "estimate": true,
+      "sourceNote": "年龄×SES×资产先验；非态度调查直出"
     }
   ],
   "bucket_definitions": {
