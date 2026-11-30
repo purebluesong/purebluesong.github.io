@@ -17,11 +17,24 @@ type Bucket = {
 	definitionFull?: string;
 };
 
+type DimSourceMeta = {
+	id?: string;
+	sourceShort: string;
+	nature?: string;
+	estimate?: boolean;
+	note?: string;
+	sourceNote?: string;
+};
+
 type Dim = {
 	id: string;
 	label: string;
 	short?: string;
 	note?: string;
+	sourceShort?: string;
+	nature?: string;
+	estimate?: boolean;
+	sourceNote?: string;
 	buckets: Bucket[];
 };
 
@@ -46,6 +59,11 @@ type Payload = {
 		vizNote?: string;
 		matrixDimIds?: string[];
 		primaryDimensionIds?: string[];
+		region?: string;
+		regionId?: string;
+		jointSource?: DimSourceMeta;
+		dimensionSources?: DimSourceMeta[];
+		sourcesPrimary?: string[];
 	};
 	dimensions: Dim[];
 	bucket_definitions?: Record<
@@ -133,6 +151,29 @@ function bucketDef(payload: Payload, bucket: FlatBucket) {
 	return bucket.def;
 }
 
+function natureTag(estimate?: boolean, nature?: string) {
+	if (estimate === false || nature === 'hard') return '硬锚';
+	return '估算';
+}
+
+function dimSourceLookup(payload: Payload, dim: Dim): DimSourceMeta {
+	const fromMeta = payload.meta.dimensionSources?.find((s) => s.id === dim.id);
+	return {
+		sourceShort: dim.sourceShort || fromMeta?.sourceShort || '骨架',
+		nature: dim.nature || fromMeta?.nature,
+		estimate: dim.estimate ?? fromMeta?.estimate ?? true,
+		note: dim.sourceNote || fromMeta?.note || fromMeta?.sourceNote,
+	};
+}
+
+function escapeHtml(s: string) {
+	return s
+		.replace(/&/g, '&amp;')
+		.replace(/</g, '&lt;')
+		.replace(/>/g, '&gt;')
+		.replace(/"/g, '&quot;');
+}
+
 export function mountPopulationsExplorer(root: HTMLElement, payload: Payload) {
 	const dimIds =
 		payload.meta.matrixDimIds ??
@@ -143,6 +184,12 @@ export function mountPopulationsExplorer(root: HTMLElement, payload: Payload) {
 	const profiles = payload.profiles.filter((p) =>
 		dimensions.every((d) => Boolean(p.traits[d.id])),
 	);
+	const regionLabel = payload.meta.region || '中国大陆';
+	const jointSource = payload.meta.jointSource ?? {
+		sourceShort: 'IPF加权骨架',
+		nature: 'estimate',
+		estimate: true,
+	};
 
 	const host = root.querySelector<HTMLElement>('#cooc-host');
 	if (!host) return;
@@ -233,6 +280,27 @@ export function mountPopulationsExplorer(root: HTMLElement, payload: Payload) {
 		`;
 	}
 
+	function renderSourceStrip(opts?: { focusDimId?: string }) {
+		const jointTag = natureTag(jointSource.estimate, jointSource.nature);
+		const chips = dimensions
+			.map((d) => {
+				const src = dimSourceLookup(payload, d);
+				const tag = natureTag(src.estimate, src.nature);
+				const short = d.short || d.label.slice(0, 2);
+				const title = escapeHtml(src.note || src.sourceShort);
+				const focus = opts?.focusDimId === d.id ? ' is-focus' : '';
+				const estClass = tag === '估算' ? ' is-est' : ' is-hard';
+				return `<span class="src-chip${estClass}${focus}" title="${title}"><em>${escapeHtml(short)}</em> ${escapeHtml(src.sourceShort)}<b>${tag}</b></span>`;
+			})
+			.join('');
+		return `
+			<aside class="source-strip" aria-label="数据来源">
+				<p class="source-region">区域 <strong>${escapeHtml(regionLabel)}</strong> · 联合 <strong>${escapeHtml(jointSource.sourceShort)}</strong><b class="src-tag is-est">${jointTag}</b></p>
+				<div class="source-chips">${chips}</div>
+			</aside>
+		`;
+	}
+
 	function renderStats() {
 		return `
 			<div class="stat-row">
@@ -316,6 +384,7 @@ export function mountPopulationsExplorer(root: HTMLElement, payload: Payload) {
 						: ''
 				}
 			</div>
+			${renderSourceStrip()}
 			${renderStats()}
 			${renderHoverBlock(hoverTitle, hoverDetail)}
 			<div class="matrix-scroll">
@@ -403,7 +472,7 @@ export function mountPopulationsExplorer(root: HTMLElement, payload: Payload) {
 					</g>
 				</svg>
 			</div>
-			<p class="foot-hint">点击轴上的「维·档」标签 → 条件总图（含档位操作性定义）；点击格子 → 交叉画像。跨维空格「未覆盖」≠ 人口为零。</p>
+			<p class="foot-hint">点击轴上的「维·档」标签 → 条件总图（含档位操作性定义）；点击格子 → 交叉画像。跨维空格「未覆盖」≠ 人口为零。映射/估档/IPF 骨架均标「估算」，与硬锚区分。</p>
 		`;
 
 		host.querySelectorAll<SVGElement>('[data-axis-bucket]').forEach((el) => {
@@ -487,17 +556,26 @@ export function mountPopulationsExplorer(root: HTMLElement, payload: Payload) {
 			return { dim: rd, segs: segs.map((s) => ({ ...s, cond: s.cond / sum })) };
 		});
 
+		const focusDim = dimMap[A.dim];
+		const focusSrc = focusDim ? dimSourceLookup(payload, focusDim) : null;
+		const focusTag = focusSrc ? natureTag(focusSrc.estimate, focusSrc.nature) : '估算';
 		host.innerHTML = `
 			<div class="cooc-toolbar">
 				<button type="button" class="chip" data-back-full>返回全方阵</button>
 				<h2 class="view-title">条件总图：已知 ${A.short}</h2>
 			</div>
+			${renderSourceStrip({ focusDimId: A.dim })}
 			<aside class="def-panel" aria-label="档位细节">
 				<p class="def-kicker">档位细节</p>
 				<p class="def-head"><strong>${A.dimLabel}</strong> · ${A.label} <code>${A.id}</code></p>
 				<p class="def-body">${bucketDef(payload, A)}</p>
+				${
+					focusSrc
+						? `<p class="def-source">来源 <strong>${escapeHtml(focusSrc.sourceShort)}</strong><b class="src-tag ${focusTag === '估算' ? 'is-est' : 'is-hard'}">${focusTag}</b> · 区域 ${escapeHtml(regionLabel)}</p>`
+						: ''
+				}
 			</aside>
-			<p class="cooc-lede">100% 堆叠条形：色段宽 = P(档位 | ${A.short})。全国硬边际 v1.7；未联合弱耙。</p>
+			<p class="cooc-lede">100% 堆叠条形：色段宽 = P(档位 | ${A.short})。全国硬边际 v1.7；条件分布来自 IPF 加权骨架（估算）。</p>
 			<div class="stat-row">
 				<div class="stat"><strong>${pct(subsetShare)}</strong><span>${A.short} 全体份额</span></div>
 				<div class="stat"><strong>${subset.length}</strong><span>命中骨架数</span></div>
@@ -505,7 +583,7 @@ export function mountPopulationsExplorer(root: HTMLElement, payload: Payload) {
 			</div>
 			${renderHoverBlock('悬停色段查看细分占比', '每行是一个维度，行内色段合计 100%；点击色段进入画像')}
 			<div id="cond-chart" class="cond-chart" role="img" aria-label="100%堆叠条件条形图"></div>
-			<p class="foot-hint">一行=一个维度；稀有高资源交叉在全国口径下可能很淡，不等于专题人群为零。</p>
+			<p class="foot-hint">一行=一个维度；稀有高资源交叉在全国口径下可能很淡，不等于专题人群为零。行维来源见上方来源条。</p>
 		`;
 
 		host.querySelector('[data-back-full]')?.addEventListener('click', () => setView({ kind: 'full' }));
