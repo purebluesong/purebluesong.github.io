@@ -7,6 +7,7 @@ import data from '../../../data/populations.json';
 
 const pageTitle = `人群分析 · ${SITE_TITLE}`;
 const pageDescription = data.meta.subtitle;
+const dataVersion = data.meta.dataVersion ?? data.meta.version;
 ---
 
 <!doctype html>
@@ -27,57 +28,14 @@ const pageDescription = data.meta.subtitle;
 				<h1 class="reveal">人群分析</h1>
 				<p class="lede reveal delay-1">{data.meta.subtitle}</p>
 				<p class="note reveal delay-2">{data.meta.disclaimer}</p>
+				<p class="version reveal delay-2">
+					数据版本 <code>{dataVersion}</code>
+					{data.meta.vizNote ? ` · ${data.meta.vizNote}` : ''}
+				</p>
 			</section>
 
-			<section class="explorer reveal delay-2" id="populations-explorer" aria-label="人群交叉矩阵探索器">
-				<div class="toolbar">
-					<div class="mode-switch" role="group" aria-label="视图模式">
-						<button type="button" class="mode-btn is-active" data-view-mode="membership" aria-pressed="true">
-							成员矩阵
-						</button>
-						<button type="button" class="mode-btn" data-view-mode="contingency" aria-pressed="false">
-							两维列联
-						</button>
-						<button type="button" class="mode-btn" data-view-mode="parallel" aria-pressed="false">
-							平行坐标（辅）
-						</button>
-					</div>
-					<button type="button" class="reset" id="reset-view" hidden>重置选中</button>
-				</div>
-
-				<div class="toolbar sub">
-					<div class="count" id="result-count" aria-live="polite"></div>
-					<div class="toolbar-actions">
-						<label class="weight-wrap">
-							<input type="checkbox" id="weight-toggle" checked />
-							<span>按代表性加权</span>
-						</label>
-						<button type="button" class="reset" id="toggle-secondary-dims">展开其余维</button>
-					</div>
-				</div>
-
-				<div class="contingency-controls" id="contingency-controls" hidden>
-					<label class="table-pick">
-						<span>交叉维对</span>
-						<select id="contingency-table"></select>
-					</label>
-				</div>
-
-				<p class="chart-hint" id="view-hint">
-					主视图：纵轴为「维度·档位」，横轴为人群档案；格子表示是否落在该档。
-				</p>
-
-				<div
-					id="matrix-chart"
-					class="matrix-chart"
-					role="img"
-					aria-label="人群框架交叉矩阵图"
-				>
-				</div>
-
-				<div id="brush-bar" class="brush-bar" hidden></div>
-
-				<div class="detail-panel" id="crowd-detail" aria-live="polite"></div>
+			<section class="explorer reveal delay-2" id="populations-explorer" aria-label="维度档位共现方阵">
+				<div id="cooc-host" class="cooc-host"></div>
 
 				<details class="legend">
 					<summary>维度说明与舍弃项</summary>
@@ -85,28 +43,36 @@ const pageDescription = data.meta.subtitle;
 						{
 							data.dimensions.map((dim) => (
 								<li>
-									<strong>{dim.label}</strong>
-									<span>
-										{dim.primaryScreen ? '（首屏）' : '（展开）'} — {dim.whySeparable}
-									</span>
-								</li>
-							))
-						}
-					</ul>
-					<p class="aside-label nested-title">未单列为主轴</p>
-					<ul class="dim-legend">
-						{
-							data.droppedOrNested.map((item) => (
-								<li>
-									<strong>{item.label}</strong>
+									<strong>
+										{dim.short} · {dim.label}
+									</strong>
 									<span>
 										{' '}
-										（{item.action === 'nest' ? `归入 ${item.nestUnder}` : '舍弃'}）— {item.reason}
+										— {dim.note || `${dim.buckets.length} 档`}
 									</span>
 								</li>
 							))
 						}
 					</ul>
+					{
+						data.droppedOrNested?.length ? (
+							<>
+								<p class="aside-label nested-title">未单列为主轴</p>
+								<ul class="dim-legend">
+									{data.droppedOrNested.map((item) => (
+										<li>
+											<strong>{item.label}</strong>
+											<span>
+												{' '}
+												（{item.action === 'nest' ? `归入 ${item.nestUnder}` : '舍弃'}）—
+												{item.reason}
+											</span>
+										</li>
+									))}
+								</ul>
+							</>
+						) : null
+					}
 				</details>
 			</section>
 		</main>
@@ -133,7 +99,7 @@ const pageDescription = data.meta.subtitle;
 	}
 
 	.hero {
-		max-width: 42rem;
+		max-width: 44rem;
 		padding-bottom: 2rem;
 		border-bottom: 1px solid rgba(90, 112, 138, 0.16);
 		margin-bottom: 1.75rem;
@@ -168,94 +134,86 @@ const pageDescription = data.meta.subtitle;
 
 	.lede {
 		margin: 0 0 0.85rem;
-		max-width: 40ch;
+		max-width: 46ch;
 		color: rgb(var(--gray));
 		font-size: 1.08rem;
 	}
 
 	.note {
-		margin: 0;
-		max-width: 52ch;
+		margin: 0 0 0.75rem;
+		max-width: 56ch;
 		font-size: 0.95rem;
 		color: var(--foam-deep);
 		border-left: 3px solid var(--foam);
 		padding-left: 0.85rem;
 	}
 
-	.toolbar {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-		margin-bottom: 0.65rem;
-		flex-wrap: wrap;
+	.version {
+		margin: 0;
+		font-size: 0.88rem;
+		color: rgb(var(--gray));
 	}
-	.toolbar.sub {
-		margin-bottom: 0.85rem;
-	}
-
-	.mode-switch {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.35rem;
-	}
-	.mode-btn {
-		appearance: none;
-		border: 1px solid rgba(28, 45, 69, 0.18);
-		background: transparent;
+	.version code {
+		font-size: 0.84rem;
 		color: var(--ink-soft);
-		font: inherit;
-		font-size: 0.9rem;
-		padding: 0.35rem 0.75rem;
-		border-radius: 4px;
-		cursor: pointer;
-		transition:
-			border-color 0.2s ease,
-			color 0.2s ease,
-			background 0.2s ease;
-	}
-	.mode-btn.is-active,
-	.mode-btn[aria-pressed='true'] {
-		background: rgba(47, 143, 157, 0.12);
-		border-color: rgba(47, 143, 157, 0.4);
-		color: var(--foam-deep);
-		font-weight: 600;
 	}
 
-	.count {
-		font-family: var(--font-display), sans-serif;
-		font-size: 0.95rem;
-		font-weight: 600;
-		color: var(--ink);
-		letter-spacing: -0.01em;
-	}
-
-	.toolbar-actions {
+	.cooc-host {
 		display: flex;
-		align-items: center;
-		gap: 0.75rem;
-		flex-wrap: wrap;
+		flex-direction: column;
+		gap: 0.85rem;
 	}
 
-	.weight-wrap {
-		display: inline-flex;
+	.cooc-host :global(.cooc-toolbar) {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.55rem 0.75rem;
+	}
+
+	.cooc-host :global(.view-title) {
+		margin: 0;
+		font-size: 1.15rem;
+		color: var(--ink);
+		font-family: var(--font-display), sans-serif;
+		letter-spacing: -0.02em;
+	}
+
+	.cooc-host :global(.cooc-lede) {
+		margin: 0;
+		max-width: 72ch;
+		font-size: 0.94rem;
+		color: rgb(var(--gray));
+	}
+	.cooc-host :global(.cooc-lede code) {
+		font-size: 0.86rem;
+		color: var(--ink-soft);
+	}
+
+	.cooc-host :global(.preset-row) {
+		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		gap: 0.4rem;
-		font-size: 0.9rem;
-		color: rgb(var(--gray));
-		cursor: pointer;
-		user-select: none;
+	}
+	.cooc-host :global(.preset-label) {
+		font-size: 0.82rem;
+		font-family: var(--font-display), sans-serif;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: var(--foam-deep);
+		margin-right: 0.25rem;
 	}
 
-	.reset,
-	.action {
+	.cooc-host :global(.chip) {
 		appearance: none;
-		border: 1px solid rgba(28, 45, 69, 0.22);
+		border: 1px solid rgba(28, 45, 69, 0.2);
 		background: transparent;
 		color: var(--ink-soft);
 		font: inherit;
-		font-size: 0.9rem;
-		padding: 0.35rem 0.75rem;
+		font-size: 0.86rem;
+		padding: 0.3rem 0.65rem;
 		border-radius: 4px;
 		cursor: pointer;
 		transition:
@@ -264,178 +222,182 @@ const pageDescription = data.meta.subtitle;
 			background 0.2s ease,
 			transform 0.2s ease;
 	}
-	.reset:hover,
-	.action:hover:not(:disabled) {
+	.cooc-host :global(.chip:hover) {
 		border-color: var(--foam);
 		color: var(--foam-deep);
 		transform: translateY(-1px);
 	}
-	.action:not(.ghost) {
-		background: rgba(47, 143, 157, 0.1);
-		border-color: rgba(47, 143, 157, 0.35);
-		color: var(--foam-deep);
-	}
 
-	.contingency-controls {
-		margin: 0 0 0.85rem;
+	.cooc-host :global(.stat-row) {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.85rem 1.35rem;
 	}
-	.table-pick {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.55rem;
-		font-size: 0.92rem;
-		color: rgb(var(--gray));
+	.cooc-host :global(.stat) {
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+		min-width: 5.5rem;
 	}
-	.table-pick select {
-		font: inherit;
+	.cooc-host :global(.stat strong) {
+		font-family: var(--font-display), sans-serif;
+		font-size: 1.15rem;
 		color: var(--ink);
-		border: 1px solid rgba(90, 112, 138, 0.28);
-		background: rgba(244, 248, 251, 0.7);
-		padding: 0.3rem 0.55rem;
-		border-radius: 4px;
-		min-width: 16rem;
+		letter-spacing: -0.02em;
 	}
-
-	.chart-hint {
-		margin: 0 0 0.85rem;
-		max-width: 68ch;
-		font-size: 0.95rem;
+	.cooc-host :global(.stat span) {
+		font-size: 0.78rem;
 		color: rgb(var(--gray));
 	}
 
-	.matrix-chart {
-		width: 100%;
-		height: min(560px, 72vh);
-		min-height: 320px;
-		border-top: 1px solid rgba(90, 112, 138, 0.14);
-		border-bottom: 1px solid rgba(90, 112, 138, 0.14);
+	/* Fixed two-line hover zone to avoid layout flicker */
+	.cooc-host :global(.hover-block) {
+		min-height: 3.4rem;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 0.15rem;
+		padding: 0.35rem 0;
+		border-top: 1px solid rgba(90, 112, 138, 0.12);
+		border-bottom: 1px solid rgba(90, 112, 138, 0.12);
+	}
+	.cooc-host :global(.hover-title) {
+		margin: 0;
+		font-family: var(--font-display), sans-serif;
+		font-size: 1.02rem;
+		font-weight: 700;
+		color: var(--ink);
+		line-height: 1.35;
+		min-height: 1.35em;
+	}
+	.cooc-host :global(.hover-detail) {
+		margin: 0;
+		font-size: 0.88rem;
+		color: rgb(var(--gray));
+		line-height: 1.4;
+		min-height: 1.4em;
+	}
+
+	.cooc-host :global(.matrix-scroll) {
+		overflow: auto;
+		max-width: 100%;
+		border-radius: 2px;
 		background:
 			linear-gradient(180deg, rgba(244, 248, 251, 0.55), rgba(232, 240, 246, 0.25));
+		padding: 0.35rem 0.15rem 0.55rem;
 	}
 
-	.brush-bar {
-		margin-top: 0.85rem;
+	.cooc-host :global(.cond-chart) {
+		width: 100%;
+		min-height: 320px;
+		border-top: 1px solid rgba(90, 112, 138, 0.12);
+		border-bottom: 1px solid rgba(90, 112, 138, 0.12);
+		background: rgba(244, 248, 251, 0.4);
 	}
-	.brush-label {
-		margin: 0 0 0.45rem;
-		font-size: 0.82rem;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
+
+	.cooc-host :global(.def-panel) {
+		padding: 0.85rem 0.95rem;
+		border-left: 3px solid var(--foam);
+		background: rgba(47, 143, 157, 0.06);
+	}
+	.cooc-host :global(.def-kicker) {
+		margin: 0 0 0.35rem;
 		font-family: var(--font-display), sans-serif;
-		font-weight: 600;
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
 		color: var(--foam-deep);
 	}
-	.brush-chips {
+	.cooc-host :global(.def-head) {
+		margin: 0 0 0.35rem;
+		color: var(--ink);
+		font-size: 0.98rem;
+	}
+	.cooc-host :global(.def-head code),
+	.cooc-host :global(.def-body code) {
+		font-size: 0.8rem;
+		color: rgb(var(--gray));
+	}
+	.cooc-host :global(.def-body) {
+		margin: 0 0 0.4rem;
+		font-size: 0.92rem;
+		color: var(--ink-soft);
+		max-width: 68ch;
+	}
+	.cooc-host :global(.def-body:last-child) {
+		margin-bottom: 0;
+	}
+
+	.cooc-host :global(.warn) {
+		margin: 0;
+		padding: 0.7rem 0.85rem;
+		border-left: 3px solid rgba(180, 120, 40, 0.75);
+		background: rgba(180, 120, 40, 0.08);
+		color: var(--ink-soft);
+		font-size: 0.94rem;
+	}
+
+	.cooc-host :global(.foot-hint) {
+		margin: 0;
+		font-size: 0.86rem;
+		color: rgb(var(--gray));
+		max-width: 70ch;
+	}
+
+	.cooc-host :global(.profile-list) {
+		display: flex;
+		flex-direction: column;
+		gap: 0.85rem;
+	}
+	.cooc-host :global(.profile-card) {
+		padding: 0.85rem 0 1rem;
+		border-bottom: 1px solid rgba(90, 112, 138, 0.14);
+	}
+	.cooc-host :global(.profile-card header) {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.5rem;
+		margin-bottom: 0.35rem;
+	}
+	.cooc-host :global(.profile-card strong) {
+		color: var(--ink);
+		font-size: 1.02rem;
+	}
+	.cooc-host :global(.profile-card .share) {
+		font-family: var(--font-display), sans-serif;
+		font-weight: 700;
+		color: var(--foam-deep);
+		font-size: 0.95rem;
+	}
+	.cooc-host :global(.profile-card .meta) {
+		margin: 0 0 0.45rem;
+		font-size: 0.86rem;
+		color: rgb(var(--gray));
+	}
+	.cooc-host :global(.profile-card p) {
+		margin: 0 0 0.4rem;
+		font-size: 0.94rem;
+		color: var(--ink-soft);
+	}
+	.cooc-host :global(.pills) {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.35rem;
-		max-height: 9.5rem;
-		overflow: auto;
-		padding-bottom: 0.15rem;
+		margin: 0 0 0.55rem;
 	}
-	.brush-chip {
-		appearance: none;
-		border: 1px solid rgba(90, 112, 138, 0.22);
-		background: transparent;
-		color: var(--ink-soft);
-		font: inherit;
+	.cooc-host :global(.pill) {
 		font-size: 0.78rem;
-		padding: 0.22rem 0.5rem;
-		border-radius: 3px;
-		cursor: pointer;
+		padding: 0.15rem 0.45rem;
+		border-bottom: 1px dashed rgba(90, 112, 138, 0.35);
+		color: var(--ink-soft);
 	}
-	.brush-chip.is-on {
-		background: rgba(47, 143, 157, 0.16);
-		border-color: rgba(47, 143, 157, 0.5);
+	.cooc-host :global(.pill.is-hot) {
+		border-bottom-color: rgba(47, 143, 157, 0.7);
 		color: var(--foam-deep);
-	}
-
-	.detail-panel {
-		margin-top: 1.35rem;
-		padding: 1.1rem 0 0.25rem;
-		border-top: 1px solid rgba(90, 112, 138, 0.12);
-		min-height: 7rem;
-	}
-
-	.detail-empty,
-	.detail-tip,
-	.summary,
-	.estimate {
-		color: rgb(var(--gray));
-		font-size: 0.98rem;
-	}
-	.detail-empty {
-		margin: 0 0 0.45rem;
-	}
-	.detail-tip {
-		margin: 0;
-		font-size: 0.9rem;
-	}
-
-	.detail-head {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		gap: 0.55rem 0.85rem;
-		margin-bottom: 0.35rem;
-	}
-	.tone {
-		font-family: var(--font-display), sans-serif;
-		font-size: 0.75rem;
 		font-weight: 600;
-		letter-spacing: 0.05em;
-		text-transform: uppercase;
-		color: var(--foam-deep);
-	}
-	.profile-id {
-		font-family: var(--font-display), sans-serif;
-		font-size: 0.82rem;
-		color: rgb(var(--gray));
-	}
-	.detail-panel h2 {
-		margin: 0;
-		font-size: 1.25rem;
-		color: var(--ink);
-	}
-	.summary {
-		margin: 0 0 0.55rem;
-		max-width: 56ch;
-	}
-	.estimate {
-		margin: 0 0 0.55rem;
-		font-size: 0.9rem;
-		max-width: 62ch;
-	}
-	.estimate strong {
-		color: var(--ink-soft);
-		font-family: var(--font-display), sans-serif;
-	}
-
-	.facets {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.4rem;
-		margin-bottom: 0.95rem;
-	}
-	.facet {
-		display: inline-flex;
-		gap: 0.3rem;
-		align-items: baseline;
-		font-size: 0.82rem;
-		color: var(--ink-soft);
-		border-bottom: 1px dashed rgba(47, 143, 157, 0.35);
-		padding-bottom: 0.05rem;
-	}
-	.facet em {
-		font-style: normal;
-		color: rgb(var(--gray));
-		font-size: 0.75rem;
-	}
-
-	.detail-actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.55rem;
 	}
 
 	.aside-label {
@@ -496,17 +458,8 @@ const pageDescription = data.meta.subtitle;
 	}
 
 	@media (max-width: 720px) {
-		.matrix-chart {
-			height: 420px;
-			min-height: 320px;
-		}
-		.table-pick {
-			flex-direction: column;
-			align-items: flex-start;
-		}
-		.table-pick select {
-			min-width: 0;
-			width: 100%;
+		.cooc-host :global(.cond-chart) {
+			min-height: 280px;
 		}
 	}
 
